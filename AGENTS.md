@@ -40,7 +40,7 @@ Elke map heeft een eigen `AGENTS.md` met de afspraken die alleen daar gelden.
 
 De student bekijkt na elke prompt meteen in de browser wat er veranderd is. Rond daarom elke wijziging zo af:
 
-1. Draai `uv run ruff format && uv run ruff check --fix && uv run ty check && uv run pytest -q` tot alles groen is. Een melding of een rode test los je op in de code. Deze controles zijn voor jou: de student hoeft ze niet te zien.
+1. Draai na elkaar `uv run ruff format`, `uv run ruff check --fix`, `uv run ty check` en `uv run pytest -q`, tot alles groen is. Een melding of een rode test los je op in de code. Deze controles zijn voor jou: de student hoeft ze niet te zien.
 2. Controleer dat http://127.0.0.1:8000/health `{"status":"ok"}` geeft. Geen antwoord? Vraag de student de app te starten.
 3. Open elke pagina die je hebt veranderd op http://127.0.0.1:8000 en controleer dat hij laadt, zonder foutpagina.
 4. Sluit af met wat er veranderd is, of de tests groen zijn, en een link naar de pagina waar de student het kan zien.
