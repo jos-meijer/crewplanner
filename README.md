@@ -40,6 +40,8 @@ uv run fastapi dev main.py
 
 Open daarna http://127.0.0.1:8000. Op http://127.0.0.1:8000/docs zie en probeer je de API. De tests draai je met `uv run pytest -v`.
 
+Laat de terminal met `fastapi dev` open terwijl je werkt, en start de agent in een tweede terminal. De app herlaadt vanzelf na elke wijziging, dus na elke prompt ververs je de pagina en zie je meteen wat er veranderd is. De agent draait na elke wijziging zelf de tests, controleert of de app nog werkt en geeft je een link naar de pagina om te bekijken. Dat staat in `AGENTS.md`.
+
 ### Lukt `git clone` niet?
 
 Ga naar https://github.com/jos-meijer/crewplanner en kies **Code → Download ZIP**. Pak de zip uit in je home-map in WSL. Zet daarna zelf Git erop, anders kun je straks niets terugdraaien:
@@ -96,6 +98,8 @@ Start de agent in de map `crewplanner/` en doe elke opdracht in een nieuwe sessi
 4. "Maak een pagina waarop je een vrijwilliger kunt wijzigen." Gebruikt de agent een modal en de API, zoals bij Nieuwe vrijwilliger?
 5. Plan in de Plan-modus hoe je vrijwilligers echt op een dienst inroostert. Klopt het plan? Laat de agent pas daarna bouwen.
 6. In je eigen project: "Stel per map een AGENTS.md voor dit project voor." Lees kritisch na wat de agent voorstelt.
+
+Klaar en tijd over? Extra opdracht: "Je kunt twee vrijwilligers met hetzelfde e-mailadres toevoegen. Los dat op." Maakt de agent een migratie, en krijg je in het formulier een nette melding?
 
 Tip: vraag tussendoor "Welke instructiebestanden heb je gelezen?"
 

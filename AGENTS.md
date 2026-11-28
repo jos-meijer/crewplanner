@@ -11,7 +11,7 @@ Elke map heeft een eigen `AGENTS.md` met de afspraken die alleen daar gelden.
 - `main.py`: de app, de HTML-pagina's en de foutpagina's. De pagina's halen hun data op met de functies uit `routers/`, net als de API
 - `config.py`: instellingen uit `.env`
 - `database.py`: de verbinding met de database
-- `models.py`: de tabellen
+- `models.py`: de tabellen. Pas je die aan, volg dan ook `alembic/AGENTS.md`
 - `schemas.py`: wat de API in- en uitgaat, met de controles op invoer en de foutmeldingen in het Nederlands
 - `populate_db.py`: vult de database met nepdata
 - `routers/`: de API onder `/api`
@@ -28,13 +28,23 @@ Elke map heeft een eigen `AGENTS.md` met de afspraken die alleen daar gelden.
 - Voeg geen bibliotheken toe zonder het eerst te vragen.
 - Schrijf geen comments die herhalen wat de code al zegt.
 
-## Starten en testen
+## Starten
 
 - Installeren: `uv sync`, en de eerste keer `cp .env.example .env`
 - Database aanmaken of bijwerken: `uv run alembic upgrade head`
 - Nepdata laden: `uv run python populate_db.py`
-- App starten: `uv run fastapi dev main.py`, daarna http://127.0.0.1:8000 en http://127.0.0.1:8000/docs
-- Testen: `uv run pytest -v`. Draai de tests na elke wijziging.
+- De app draait bij de student in een eigen terminal met `uv run fastapi dev main.py`, op http://127.0.0.1:8000. Hij herlaadt vanzelf na elke wijziging. Het starten laat je aan de student: een server die jij start, blokkeert je terminal.
+
+## Na elke wijziging
+
+De student bekijkt na elke prompt meteen in de browser wat er veranderd is. Rond daarom elke wijziging zo af:
+
+1. Draai `uv run pytest -q` tot alles groen is. Een rode test los je op in de code.
+2. Controleer dat http://127.0.0.1:8000/health `{"status":"ok"}` geeft. Geen antwoord? Vraag de student de app te starten.
+3. Open elke pagina die je hebt veranderd op http://127.0.0.1:8000 en controleer dat hij laadt, zonder foutpagina.
+4. Sluit af met wat er veranderd is, of de tests groen zijn, en een link naar de pagina waar de student het kan zien.
+
+Klaar is: tests groen, app gezond, en de student heeft een link om op te klikken.
 
 ## Git
 
