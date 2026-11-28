@@ -1,6 +1,6 @@
 # Crewplanner
 
-Oefenproject voor de les vibe coding van 2 december. Alle vrijwilligers, diensten en gegevens in deze app zijn verzonnen.
+Oefenproject voor de les vibe coding. Alle vrijwilligers, diensten en gegevens in deze app zijn verzonnen.
 
 De opbouw en de lay-out zijn gebaseerd op de [FastAPI Full Course](https://github.com/CoreyMSchafer/FastAPI-Full-Course) van Corey Schafer. Het project gebruikt FastAPI met async SQLAlchemy, Pydantic, Alembic, pytest en Bootstrap.
 
