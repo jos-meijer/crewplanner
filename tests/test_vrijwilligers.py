@@ -70,3 +70,20 @@ async def test_diensten_van_een_zeventienjarige(client: AsyncClient):
     uitkomsten = {beoordeling["dienst"]: beoordeling["uitkomst"] for beoordeling in response.json()}
     assert uitkomsten["Bar vrijdagavond"] == "Kan niet"
     assert uitkomsten["Kassa zaterdag"] == "Kan ingedeeld worden"
+
+
+@pytest.mark.anyio
+async def test_naam_van_alleen_spaties_wordt_geweigerd(client: AsyncClient):
+    response = await client.post(
+        "/api/vrijwilligers",
+        json={"naam": "   ", "email": "sanne@voorbeeld.nl", "team": "bar"},
+    )
+
+    assert response.status_code == 422
+
+
+@pytest.mark.anyio
+async def test_spaties_rond_de_naam_worden_weggehaald(client: AsyncClient):
+    nieuw = await voeg_vrijwilliger_toe(client, naam="  Milan Visser  ")
+
+    assert nieuw["naam"] == "Milan Visser"

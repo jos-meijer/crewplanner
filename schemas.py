@@ -7,6 +7,8 @@ TEAMS = list(get_args(Team))
 
 
 class VrijwilligerBase(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
     naam: str = Field(min_length=1, max_length=100)
     email: EmailStr = Field(max_length=120)
     team: Team
