@@ -40,6 +40,10 @@ uv run fastapi dev main.py
 
 Open daarna http://127.0.0.1:8000. Op http://127.0.0.1:8000/docs zie en probeer je de API. De tests draai je met `uv run pytest -v`.
 
+Als alles goed gaat, zie je dit:
+
+![De startpagina van Crewplanner: de diensten per dag, met per dienst hoeveel vrijwilligers die kunnen draaien](docs/startpagina.png)
+
 Laat de terminal met `fastapi dev` open terwijl je werkt, en start de agent in een tweede terminal. De app herlaadt vanzelf na elke wijziging, dus na elke prompt ververs je de pagina en zie je meteen wat er veranderd is. De agent draait na elke wijziging zelf de tests, controleert of de app nog werkt en geeft je een link naar de pagina om te bekijken. Dat staat in `AGENTS.md`.
 
 ### Lukt `git clone` niet?
