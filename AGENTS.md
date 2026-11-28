@@ -8,7 +8,7 @@ Crewplanner, een prototype in FastAPI met async SQLAlchemy, Pydantic, Alembic en
 
 Elke map heeft een eigen `AGENTS.md` met de afspraken die alleen daar gelden.
 
-- `main.py`: de app, de HTML-pagina's (die hun data zelf uit de database halen) en de foutpagina's
+- `main.py`: de app, de HTML-pagina's en de foutpagina's. De pagina's halen hun data op met de functies uit `routers/`, net als de API
 - `config.py`: instellingen uit `.env`
 - `database.py`: de verbinding met de database
 - `models.py`: de tabellen

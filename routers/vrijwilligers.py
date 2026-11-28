@@ -17,13 +17,17 @@ async def vrijwilliger_of_404(db: DbSession, vrijwilliger_id: int) -> models.Vri
     return vrijwilliger
 
 
-@router.get("", response_model=list[VrijwilligerResponse])
-async def vrijwilligers_ophalen(db: DbSession, team: Team | None = None):
+async def alle_vrijwilligers(db: DbSession, team: str | None = None) -> list[models.Vrijwilliger]:
     query = select(models.Vrijwilliger).order_by(models.Vrijwilliger.naam)
     if team:
         query = query.where(models.Vrijwilliger.team == team)
     result = await db.execute(query)
-    return result.scalars().all()
+    return list(result.scalars().all())
+
+
+@router.get("", response_model=list[VrijwilligerResponse])
+async def vrijwilligers_ophalen(db: DbSession, team: Team | None = None):
+    return await alle_vrijwilligers(db, team)
 
 
 @router.post("", response_model=VrijwilligerResponse, status_code=status.HTTP_201_CREATED)

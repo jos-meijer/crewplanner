@@ -7,14 +7,15 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from sqlalchemy import select, text
+from sqlalchemy import text
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-import models
 from database import DbSession, engine
-from regels.diensten import DIENSTEN, dienst_met_id
+from regels.diensten import DIENSTEN
 from regels.indeling import KAN_INGEDEELD_WORDEN, KAN_NIET, ONVOLDOENDE_INFORMATIE, beoordeel, indeling, telling
 from routers import diensten, vrijwilligers
+from routers.diensten import dienst_of_404
+from routers.vrijwilligers import alle_vrijwilligers, vrijwilliger_of_404
 from schemas import TEAMS, Team, nederlandse_foutmeldingen
 
 
@@ -63,14 +64,6 @@ async def health(db: DbSession):
     return {"status": "ok"}
 
 
-async def alle_vrijwilligers(db: DbSession, team: str | None = None):
-    query = select(models.Vrijwilliger).order_by(models.Vrijwilliger.naam)
-    if team:
-        query = query.where(models.Vrijwilliger.team == team)
-    result = await db.execute(query)
-    return result.scalars().all()
-
-
 @app.get("/", include_in_schema=False, name="home")
 async def home(request: Request, db: DbSession):
     vrijwilligers_lijst = await alle_vrijwilligers(db)
@@ -86,9 +79,7 @@ async def home(request: Request, db: DbSession):
 
 @app.get("/diensten/{dienst_id}", include_in_schema=False, name="dienst")
 async def dienst_pagina(request: Request, dienst_id: str, db: DbSession):
-    dienst = dienst_met_id(dienst_id)
-    if not dienst:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Dienst niet gevonden")
+    dienst = dienst_of_404(dienst_id)
     resultaten = indeling(dienst, await alle_vrijwilligers(db))
     groepen = {
         uitkomst: [resultaat for resultaat in resultaten if resultaat["uitkomst"] == uitkomst]
@@ -106,9 +97,7 @@ async def vrijwilligers_pagina(request: Request, db: DbSession):
 
 @app.get("/vrijwilligers/{vrijwilliger_id}", include_in_schema=False, name="vrijwilliger")
 async def vrijwilliger_pagina(request: Request, vrijwilliger_id: int, db: DbSession):
-    vrijwilliger = await db.get(models.Vrijwilliger, vrijwilliger_id)
-    if not vrijwilliger:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Vrijwilliger niet gevonden")
+    vrijwilliger = await vrijwilliger_of_404(db, vrijwilliger_id)
     beoordelingen = [(dienst, *beoordeel(vrijwilliger, dienst)) for dienst in DIENSTEN]
     return templates.TemplateResponse(
         request, "vrijwilliger.html", {"title": vrijwilliger.naam, "vrijwilliger": vrijwilliger, "beoordelingen": beoordelingen}
