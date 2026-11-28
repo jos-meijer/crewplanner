@@ -1,7 +1,9 @@
 {% extends "layout.html" %}
-{% block content %}
+{% block kop %}
     <h1 class="mb-1">Teams</h1>
-    <p class="text-body-secondary">Een teamleider ziet alleen de vrijwilligers uit zijn eigen team. Dit prototype heeft nog geen echte login.</p>
+    <p class="text-body-secondary mb-4">Een teamleider ziet alleen de vrijwilligers uit zijn eigen team. Dit prototype heeft nog geen echte login.</p>
+{% endblock kop %}
+{% block content %}
     <ul class="nav nav-pills mb-4">
         {% for optie in TEAMS %}
             <li class="nav-item">

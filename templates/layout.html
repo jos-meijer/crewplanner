@@ -62,29 +62,31 @@
             </nav>
         </header>
         <main role="main" class="container">
+            {% block kop %}
+            {% endblock kop %}
             <div class="row">
                 <div class="col-md-8">
                     {% block content %}
                     {% endblock content %}
                 </div>
                 <aside class="col-md-4">
-                    <div class="content-section py-3 px-4 mb-4">
-                        <h3>Hoe werkt het?</h3>
-                        <ol class="text-body-secondary ps-3 mb-0">
-                            <li>Leg vrijwilligers vast met <strong>Nieuwe vrijwilliger</strong>.</li>
-                            <li>Kies een dienst en zie wie die kan draaien.</li>
-                            <li>Bij elke vrijwilliger staat per dienst waarom wel of niet.</li>
+                    <section class="content-section mb-4">
+                        <h2 class="h5 kaart-kop">Hoe werkt het?</h2>
+                        <ol class="list-group list-group-flush list-group-numbered rounded-bottom text-body-secondary">
+                            <li class="list-group-item px-4">Leg vrijwilligers vast met <strong>Nieuwe vrijwilliger</strong>.</li>
+                            <li class="list-group-item px-4">Kies een dienst en zie wie die kan draaien.</li>
+                            <li class="list-group-item px-4">Bij elke vrijwilliger staat per dienst waarom wel of niet.</li>
                         </ol>
-                    </div>
-                    <div class="content-section py-3 px-4 mb-4">
-                        <h3>De regels</h3>
-                        <ul class="list-group">
-                            <li class="list-group-item">Elke dienst heeft een minimale leeftijd</li>
-                            <li class="list-group-item">Op de EHBO-post heb je een EHBO-diploma nodig</li>
-                            <li class="list-group-item">Een volle dienst kan niemand meer bij</li>
-                            <li class="list-group-item">Leeftijd onbekend? Dan is er onvoldoende informatie</li>
+                    </section>
+                    <section class="content-section mb-4">
+                        <h2 class="h5 kaart-kop">De regels</h2>
+                        <ul class="list-group list-group-flush rounded-bottom">
+                            <li class="list-group-item px-4">Elke dienst heeft een minimale leeftijd</li>
+                            <li class="list-group-item px-4">Op de EHBO-post heb je een EHBO-diploma nodig</li>
+                            <li class="list-group-item px-4">Een volle dienst kan niemand meer bij</li>
+                            <li class="list-group-item px-4">Leeftijd onbekend? Dan is er onvoldoende informatie</li>
                         </ul>
-                    </div>
+                    </section>
                 </aside>
             </div>
         </main>

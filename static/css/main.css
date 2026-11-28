@@ -281,3 +281,29 @@ a.article-title:focus {
 .indeling-balk {
   height: 0.5rem;
 }
+
+.kaart-kop {
+  margin: 0;
+  padding: 1rem 1.5rem 0.5rem;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.content-section .list-group {
+  --bs-list-group-bg: transparent;
+  --bs-list-group-border-color: var(--color-border-light);
+}
+
+:root,
+[data-bs-theme="light"] {
+  --bs-link-color: #3f6179;
+  --bs-link-color-rgb: 63, 97, 121;
+  --bs-link-hover-color: #2f4a5d;
+  --bs-link-hover-color-rgb: 47, 74, 93;
+}
+
+[data-bs-theme="dark"] {
+  --bs-link-color: #8aadc8;
+  --bs-link-color-rgb: 138, 173, 200;
+  --bs-link-hover-color: #b4cde0;
+  --bs-link-hover-color-rgb: 180, 205, 224;
+}
