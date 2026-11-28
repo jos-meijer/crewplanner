@@ -53,3 +53,16 @@ def test_volle_dienst_kan_niet():
 def test_aantal_dat_de_bardienst_kan_draaien():
     vrijwilligers = [vrijwilliger(22), vrijwilliger(17), vrijwilliger(None)]
     assert aantal_dat_kan(BARDIENST, vrijwilligers) == 1
+
+
+def test_volle_dienst_gaat_voor_ontbrekend_ehbo_diploma():
+    volle_ehbo_post = Dienst("EHBO-post zondag", 18, True, "vol")
+    uitkomst, reden = beoordeel(vrijwilliger(30), volle_ehbo_post)
+    assert uitkomst == "Kan niet"
+    assert "vol" in reden
+
+
+def test_ontbrekend_ehbo_diploma_gaat_voor_onbekende_leeftijd():
+    uitkomst, reden = beoordeel(vrijwilliger(None), EHBO_POST)
+    assert uitkomst == "Kan niet"
+    assert "EHBO" in reden
