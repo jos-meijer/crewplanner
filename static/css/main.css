@@ -22,7 +22,6 @@
 
   /* Sizing */
   --article-img-size: 4rem; /* 64px converted to rem */
-  --account-img-size: 7.813rem; /* 125px converted to rem */
 }
 
 /* Base Styles */
@@ -106,20 +105,6 @@ a.article-title:focus {
   text-decoration: none;
 }
 
-.article-content {
-  white-space: pre-line;
-  font-size: 1.25rem;
-}
-
-.article-img {
-  height: var(--article-img-size);
-  width: var(--article-img-size);
-  flex-shrink: 0;
-  object-fit: cover;
-  border: 1px solid var(--color-border-light);
-  box-shadow: 0 0 0 2px var(--color-bg-content);
-}
-
 .article-metadata {
   padding-bottom: 0.063rem; /* 1px converted to rem */
   border-bottom: 1px solid var(--color-border-light);
@@ -133,27 +118,6 @@ a.article-title:focus {
 .article-metadata a:focus {
   color: var(--color-text-primary);
   text-decoration: none;
-}
-
-.article-svg {
-  width: 1.563rem; /* 25px converted to rem */
-  height: 1.563rem;
-  vertical-align: middle;
-}
-
-/* Account/Profile */
-.account-img {
-  height: var(--account-img-size);
-  width: var(--account-img-size);
-  object-fit: cover;
-}
-
-.account-heading {
-  font-size: 2.5rem;
-}
-
-.file-input-sm {
-  max-width: 300px;
 }
 
 /* Custom Button Colors - Light Mode */
@@ -246,18 +210,6 @@ a.article-title:focus {
   --bs-btn-active-color: #000;
   --bs-btn-active-bg: #e0a8a8;
   --bs-btn-active-border-color: #e8bcbc;
-}
-
-/* Responsive Adjustments */
-@media (max-width: 768px) {
-  .account-heading {
-    font-size: 2rem;
-  }
-
-  .article-img {
-    height: 3rem;
-    width: 3rem;
-  }
 }
 
 /* Dark Mode Features */
