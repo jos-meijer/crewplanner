@@ -81,10 +81,10 @@ MELDINGEN = {
     "int_from_float": "Vul een heel getal in, zonder komma.",
     "bool_parsing": "Kies ja of nee.",
     "bool_type": "Kies ja of nee.",
-    "greater_than_equal": "Moet minstens {ge} zijn.",
-    "greater_than": "Moet meer dan {gt} zijn.",
-    "less_than_equal": "Mag hooguit {le} zijn.",
-    "less_than": "Moet minder dan {lt} zijn.",
+    "greater_than_equal": "Dit moet minstens {ge} zijn.",
+    "greater_than": "Dit moet meer dan {gt} zijn.",
+    "less_than_equal": "Dit mag hooguit {le} zijn.",
+    "less_than": "Dit moet minder dan {lt} zijn.",
     "json_invalid": "De gegevens konden niet worden gelezen.",
 }
 

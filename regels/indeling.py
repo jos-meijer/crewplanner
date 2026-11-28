@@ -5,7 +5,7 @@ ONVOLDOENDE_INFORMATIE = "Onvoldoende informatie"
 REGELS = [
     "Een volle dienst kan niemand meer bij",
     "Voor een EHBO-dienst heb je een EHBO-diploma nodig",
-    "Leeftijd onbekend? Dan is er onvoldoende informatie",
+    "Als de leeftijd onbekend is, is er onvoldoende informatie",
     "Elke dienst heeft een minimale leeftijd",
 ]
 
@@ -19,7 +19,7 @@ def beoordeel(vrijwilliger, dienst):
         return ONVOLDOENDE_INFORMATIE, "De leeftijd ontbreekt"
     if vrijwilliger.leeftijd < dienst.minimale_leeftijd:
         return KAN_NIET, f"Voor deze dienst moet je minstens {dienst.minimale_leeftijd} zijn"
-    return KAN_INGEDEELD_WORDEN, "Voldoet aan alle voorwaarden"
+    return KAN_INGEDEELD_WORDEN, "De vrijwilliger voldoet aan alle voorwaarden"
 
 
 def indeling(dienst, vrijwilligers):

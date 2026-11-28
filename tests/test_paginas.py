@@ -81,4 +81,4 @@ async def test_zijbalk_toont_de_regels_op_volgorde(client: AsyncClient):
 async def test_startpagina_zonder_vrijwilligers_zegt_dat_er_nog_niemand_is(client: AsyncClient):
     response = await client.get("/")
 
-    assert "Nog geen vrijwilligers aangemeld" in response.text
+    assert "Er zijn nog geen vrijwilligers aangemeld" in response.text

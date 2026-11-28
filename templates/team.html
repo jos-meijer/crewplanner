@@ -1,7 +1,7 @@
 {% extends "layout.html" %}
 {% block kop %}
     <h1 class="mb-1">Teams</h1>
-    <p class="text-body-secondary mb-4">Een teamleider ziet alleen de vrijwilligers uit zijn eigen team. Dit prototype heeft nog geen echte login.</p>
+    <p class="text-body-secondary mb-4">Een teamleider ziet alleen de vrijwilligers uit het eigen team. Dit prototype heeft nog geen echte login.</p>
 {% endblock kop %}
 {% block content %}
     <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
@@ -34,7 +34,7 @@
                         </div>
                     </li>
                 {% else %}
-                    <li class="list-group-item px-4 py-3 text-body-secondary">Nog niemand in team {{ team.naam | capitalize }}.</li>
+                    <li class="list-group-item px-4 py-3 text-body-secondary">Team {{ team.naam | capitalize }} heeft nog geen vrijwilligers.</li>
                 {% endfor %}
             </ul>
         </section>

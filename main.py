@@ -166,7 +166,7 @@ async def validatiefout(request: Request, exception: RequestValidationError):
         {
             "title": status.HTTP_422_UNPROCESSABLE_CONTENT,
             "status_code": status.HTTP_422_UNPROCESSABLE_CONTENT,
-            "melding": "Ongeldig verzoek. Controleer wat je hebt ingevuld.",
+            "melding": "Dit verzoek is ongeldig. Controleer wat je hebt ingevuld.",
         },
         status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
     )

@@ -14,7 +14,7 @@ export async function verstuurFormulier(formulier, url, method, gegevens) {
     }
     toonFouten(formulier, data);
   } catch {
-    toonAlgemeneFout(formulier, "Geen verbinding met de server. Probeer het opnieuw.");
+    toonAlgemeneFout(formulier, "Er is geen verbinding met de server. Probeer het opnieuw.");
   } finally {
     knop.disabled = false;
   }

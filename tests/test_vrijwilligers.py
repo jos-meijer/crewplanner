@@ -97,7 +97,7 @@ async def test_spaties_rond_de_naam_worden_weggehaald(client: AsyncClient):
         ("email", "geen-emailadres", "Dit is geen geldig e-mailadres."),
         ("team", "catering", "Kies een van de mogelijkheden."),
         ("leeftijd", 17.5, "Vul een heel getal in, zonder komma."),
-        ("leeftijd", -1, "Moet minstens 0 zijn."),
+        ("leeftijd", -1, "Dit moet minstens 0 zijn."),
     ],
 )
 async def test_foutmelding_staat_in_het_nederlands_bij_het_veld(client: AsyncClient, veld: str, waarde, melding: str):
