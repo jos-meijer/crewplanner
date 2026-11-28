@@ -106,15 +106,18 @@
                         <h5 class="modal-title" id="nieuweVrijwilligerLabel">Nieuwe vrijwilliger</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sluiten"></button>
                     </div>
-                    <form id="nieuweVrijwilligerForm">
+                    <form id="nieuweVrijwilligerForm" novalidate>
                         <div class="modal-body">
+                            <div class="alert alert-danger d-none" role="alert" data-formulierfout></div>
                             <div class="mb-3">
                                 <label for="naam" class="form-label">Naam</label>
                                 <input type="text" class="form-control" id="naam" name="naam" required>
+                                <div class="invalid-feedback"></div>
                             </div>
                             <div class="mb-3">
                                 <label for="email" class="form-label">E-mailadres</label>
                                 <input type="email" class="form-control" id="email" name="email" required>
+                                <div class="invalid-feedback"></div>
                             </div>
                             <div class="mb-3">
                                 <label for="team" class="form-label">Team</label>
@@ -123,14 +126,17 @@
                                         <option value="{{ team }}">{{ team }}</option>
                                     {% endfor %}
                                 </select>
+                                <div class="invalid-feedback"></div>
                             </div>
                             <div class="mb-3">
                                 <label for="leeftijd" class="form-label">Leeftijd <span class="text-body-secondary">(mag leeg)</span></label>
                                 <input type="number" class="form-control" id="leeftijd" name="leeftijd">
+                                <div class="invalid-feedback"></div>
                             </div>
                             <div class="form-check">
                                 <input class="form-check-input" type="checkbox" id="heeft_ehbo" name="heeft_ehbo">
                                 <label class="form-check-label" for="heeft_ehbo">Heeft een EHBO-diploma</label>
+                                <div class="invalid-feedback"></div>
                             </div>
                         </div>
                         <div class="modal-footer">
@@ -138,38 +144,6 @@
                             <button type="submit" class="btn btn-primary">Opslaan</button>
                         </div>
                     </form>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header bg-success text-white">
-                        <h5 class="modal-title" id="successModalLabel">Gelukt</h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Sluiten"></button>
-                    </div>
-                    <div class="modal-body">
-                        <p id="successMessage" class="fs-5"></p>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header bg-danger text-white">
-                        <h5 class="modal-title" id="errorModalLabel">Er ging iets mis</h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Sluiten"></button>
-                    </div>
-                    <div class="modal-body">
-                        <p id="errorMessage" class="fs-5"></p>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
-                    </div>
                 </div>
             </div>
         </div>

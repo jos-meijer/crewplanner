@@ -231,21 +231,6 @@ a.article-title:focus {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
-/* Custom Modal Colors */
-.modal-header.bg-success {
-  background-color: #4a7c5d !important;
-}
-
-.modal-header.bg-danger {
-  background-color: #a85b5b !important;
-}
-
-/* Ensure modal header text stays white in both themes */
-.modal-header.bg-success .modal-title,
-.modal-header.bg-danger .modal-title {
-  color: #ffffff !important;
-}
-
 /* Crewplanner */
 .avatar {
   display: inline-flex;

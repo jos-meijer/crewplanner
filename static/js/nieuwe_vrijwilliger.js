@@ -1,4 +1,4 @@
-import { foutmelding, toonModal, verbergModal } from "./utils.js";
+import { verstuurFormulier, wisFouten } from "./utils.js";
 
 const formulier = document.getElementById("nieuweVrijwilligerForm");
 
@@ -14,33 +14,10 @@ formulier.addEventListener("submit", async (event) => {
     heeft_ehbo: velden.has("heeft_ehbo"),
   };
 
-  try {
-    const response = await fetch("/api/vrijwilligers", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(gegevens),
-    });
-    const data = await response.json();
-    verbergModal("nieuweVrijwilligerModal");
-
-    if (!response.ok) {
-      document.getElementById("errorMessage").textContent = foutmelding(data);
-      toonModal("errorModal");
-      return;
-    }
-
-    formulier.reset();
-    document.getElementById("successMessage").textContent = `${data.naam} is toegevoegd aan team ${data.team}.`;
-    toonModal("successModal");
-    document.getElementById("successModal").addEventListener(
-      "hidden.bs.modal",
-      () => {
-        window.location.href = `/vrijwilligers/${data.id}`;
-      },
-      { once: true },
-    );
-  } catch {
-    document.getElementById("errorMessage").textContent = "Geen verbinding met de server. Probeer het opnieuw.";
-    toonModal("errorModal");
+  const vrijwilliger = await verstuurFormulier(formulier, "/api/vrijwilligers", "POST", gegevens);
+  if (vrijwilliger) {
+    window.location.href = `/vrijwilligers/${vrijwilliger.id}`;
   }
 });
+
+document.getElementById("nieuweVrijwilligerModal").addEventListener("hidden.bs.modal", () => wisFouten(formulier));
