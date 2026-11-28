@@ -2,6 +2,13 @@ KAN_INGEDEELD_WORDEN = "Kan ingedeeld worden"
 KAN_NIET = "Kan niet"
 ONVOLDOENDE_INFORMATIE = "Onvoldoende informatie"
 
+REGELS = [
+    "Een volle dienst kan niemand meer bij",
+    "Voor een EHBO-dienst heb je een EHBO-diploma nodig",
+    "Leeftijd onbekend? Dan is er onvoldoende informatie",
+    "Elke dienst heeft een minimale leeftijd",
+]
+
 
 def beoordeel(vrijwilliger, dienst):
     if dienst.status == "vol":

@@ -79,13 +79,12 @@
                         </ol>
                     </section>
                     <section class="content-section mb-4">
-                        <h2 class="h5 kaart-kop">De regels</h2>
-                        <ul class="list-group list-group-flush rounded-bottom">
-                            <li class="list-group-item px-4">Elke dienst heeft een minimale leeftijd</li>
-                            <li class="list-group-item px-4">Op de EHBO-post heb je een EHBO-diploma nodig</li>
-                            <li class="list-group-item px-4">Een volle dienst kan niemand meer bij</li>
-                            <li class="list-group-item px-4">Leeftijd onbekend? Dan is er onvoldoende informatie</li>
-                        </ul>
+                        <h2 class="h5 kaart-kop">De regels, op volgorde</h2>
+                        <ol class="list-group list-group-flush list-group-numbered rounded-bottom">
+                            {% for regel in REGELS %}
+                                <li class="list-group-item px-4">{{ regel }}</li>
+                            {% endfor %}
+                        </ol>
                     </section>
                 </aside>
             </div>

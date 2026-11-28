@@ -12,7 +12,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from database import DbSession, engine
 from regels.diensten import DIENSTEN
-from regels.indeling import KAN_INGEDEELD_WORDEN, KAN_NIET, ONVOLDOENDE_INFORMATIE, beoordeel, indeling, telling
+from regels.indeling import KAN_INGEDEELD_WORDEN, KAN_NIET, ONVOLDOENDE_INFORMATIE, REGELS, beoordeel, indeling, telling
 from routers import diensten, vrijwilligers
 from routers.diensten import dienst_of_404
 from routers.vrijwilligers import alle_vrijwilligers, vrijwilliger_of_404
@@ -31,6 +31,7 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 
 templates = Jinja2Templates(directory="templates")
 templates.env.globals["TEAMS"] = TEAMS
+templates.env.globals["REGELS"] = REGELS
 templates.env.globals["KLEUR"] = {
     KAN_INGEDEELD_WORDEN: "success",
     KAN_NIET: "danger",

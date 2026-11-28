@@ -1,6 +1,7 @@
 import pytest
 from httpx import AsyncClient
 
+from regels.indeling import REGELS
 from tests.conftest import voeg_vrijwilliger_toe
 
 
@@ -66,3 +67,11 @@ async def test_startpagina_toont_de_diensten_per_dag(client: AsyncClient):
     tekst = response.text
     assert tekst.index("Donderdag") < tekst.index("Opbouw donderdag") < tekst.index("Vrijdag")
     assert "1 kan · 1 kan niet" in tekst
+
+
+@pytest.mark.anyio
+async def test_zijbalk_toont_de_regels_op_volgorde(client: AsyncClient):
+    response = await client.get("/")
+
+    posities = [response.text.index(regel) for regel in REGELS]
+    assert posities == sorted(posities)
