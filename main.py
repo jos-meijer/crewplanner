@@ -1,9 +1,10 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request, status
-from fastapi.responses import RedirectResponse
-from fastapi.exception_handlers import http_exception_handler, request_validation_exception_handler
+from fastapi.encoders import jsonable_encoder
+from fastapi.exception_handlers import http_exception_handler
 from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import select, text
@@ -14,7 +15,7 @@ from database import DbSession, engine
 from regels.diensten import DIENSTEN, dienst_met_id
 from regels.indeling import KAN_INGEDEELD_WORDEN, KAN_NIET, ONVOLDOENDE_INFORMATIE, aantal_dat_kan, beoordeel, indeling
 from routers import diensten, vrijwilligers
-from schemas import TEAMS, Team
+from schemas import TEAMS, Team, nederlandse_foutmeldingen
 
 
 @asynccontextmanager
@@ -135,7 +136,10 @@ async def http_fout(request: Request, exception: StarletteHTTPException):
 @app.exception_handler(RequestValidationError)
 async def validatiefout(request: Request, exception: RequestValidationError):
     if request.url.path.startswith("/api"):
-        return await request_validation_exception_handler(request, exception)
+        return JSONResponse(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            content={"detail": jsonable_encoder(nederlandse_foutmeldingen(exception.errors()))},
+        )
     return templates.TemplateResponse(
         request,
         "error.html",

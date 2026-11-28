@@ -87,3 +87,36 @@ async def test_spaties_rond_de_naam_worden_weggehaald(client: AsyncClient):
     nieuw = await voeg_vrijwilliger_toe(client, naam="  Milan Visser  ")
 
     assert nieuw["naam"] == "Milan Visser"
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize(
+    ("veld", "waarde", "melding"),
+    [
+        ("naam", "   ", "Vul dit veld in."),
+        ("email", "geen-emailadres", "Dit is geen geldig e-mailadres."),
+        ("team", "catering", "Kies een van de mogelijkheden."),
+        ("leeftijd", 17.5, "Vul een heel getal in, zonder komma."),
+        ("leeftijd", -1, "Moet minstens 0 zijn."),
+    ],
+)
+async def test_foutmelding_staat_in_het_nederlands_bij_het_veld(
+    client: AsyncClient, veld: str, waarde, melding: str
+):
+    gegevens = {"naam": "Sanne", "email": "sanne@voorbeeld.nl", "team": "bar"} | {veld: waarde}
+
+    response = await client.post("/api/vrijwilligers", json=gegevens)
+
+    assert response.status_code == 422
+    fout = response.json()["detail"][0]
+    assert fout["loc"][-1] == veld
+    assert fout["msg"] == melding
+
+
+@pytest.mark.anyio
+async def test_ontbrekend_veld_is_verplicht(client: AsyncClient):
+    response = await client.post("/api/vrijwilligers", json={"naam": "Sanne", "team": "bar"})
+
+    fout = response.json()["detail"][0]
+    assert fout["loc"][-1] == "email"
+    assert fout["msg"] == "Dit veld is verplicht."

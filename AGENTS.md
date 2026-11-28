@@ -12,7 +12,7 @@ Elke map heeft een eigen `AGENTS.md` met de afspraken die alleen daar gelden.
 - `config.py`: instellingen uit `.env`
 - `database.py`: de verbinding met de database
 - `models.py`: de tabellen
-- `schemas.py`: wat de API in- en uitgaat, met de controles op invoer
+- `schemas.py`: wat de API in- en uitgaat, met de controles op invoer en de foutmeldingen in het Nederlands
 - `populate_db.py`: vult de database met nepdata
 - `routers/`: de API onder `/api`
 - `regels/`: de diensten en de regels voor het indelen

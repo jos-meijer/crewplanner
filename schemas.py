@@ -47,3 +47,37 @@ class Indeling(BaseModel):
     vrijwilliger: VrijwilligerResponse
     uitkomst: str
     reden: str
+
+
+MELDINGEN = {
+    "missing": "Dit veld is verplicht.",
+    "string_too_long": "Gebruik hooguit {max_length} tekens.",
+    "literal_error": "Kies een van de mogelijkheden.",
+    "int_parsing": "Vul een heel getal in.",
+    "int_type": "Vul een heel getal in.",
+    "int_from_float": "Vul een heel getal in, zonder komma.",
+    "bool_parsing": "Kies ja of nee.",
+    "bool_type": "Kies ja of nee.",
+    "greater_than_equal": "Moet minstens {ge} zijn.",
+    "greater_than": "Moet meer dan {gt} zijn.",
+    "less_than_equal": "Mag hooguit {le} zijn.",
+    "less_than": "Moet minder dan {lt} zijn.",
+    "json_invalid": "De gegevens konden niet worden gelezen.",
+}
+
+
+def nederlandse_melding(fout: dict) -> str:
+    ctx = fout.get("ctx", {})
+    if fout["type"] == "string_too_short":
+        return "Vul dit veld in." if ctx["min_length"] == 1 else f"Gebruik minstens {ctx['min_length']} tekens."
+    if fout["type"] == "value_error":
+        if "email address" in fout["msg"]:
+            return "Dit is geen geldig e-mailadres."
+        return fout["msg"].removeprefix("Value error, ")
+    if fout["type"] in MELDINGEN:
+        return MELDINGEN[fout["type"]].format(**ctx)
+    return fout["msg"]
+
+
+def nederlandse_foutmeldingen(fouten: list[dict]) -> list[dict]:
+    return [fout | {"msg": nederlandse_melding(fout)} for fout in fouten]
