@@ -6,7 +6,8 @@ Een prototype waarmee de organisatie van een festival vrijwilligers vastlegt, en
 
 ## Domeinmodel
 
-- **Vrijwilliger** (tabel): naam, e-mailadres, team, leeftijd (mag leeg), wel of geen EHBO-diploma
+- **Team** (tabel): naam, in kleine letters. Bar, kassa, opbouw en informatie staan er vanaf het begin in
+- **Vrijwilliger** (tabel): naam, e-mailadres, team (de naam van een team), leeftijd (mag leeg), wel of geen EHBO-diploma
 - **Dienst**: een vaste lijst in `regels/diensten.py`. Naam, dag, tijd, minimale leeftijd, of er een EHBO-diploma nodig is, status (open of vol)
 
 ## API
@@ -16,7 +17,13 @@ Een prototype waarmee de organisatie van een festival vrijwilligers vastlegt, en
 | GET | `/api/vrijwilligers` | Alle vrijwilligers, of met `?team=bar` alleen één team |
 | POST | `/api/vrijwilligers` | Vrijwilliger toevoegen |
 | GET | `/api/vrijwilligers/{id}` | Eén vrijwilliger |
+| DELETE | `/api/vrijwilligers/{id}` | Vrijwilliger verwijderen |
 | GET | `/api/vrijwilligers/{id}/diensten` | Per dienst of de vrijwilliger die kan draaien |
+| GET | `/api/teams` | Alle teams |
+| POST | `/api/teams` | Team toevoegen |
+| GET | `/api/teams/{naam}` | Eén team |
+| PUT | `/api/teams/{naam}` | Team hernoemen. De vrijwilligers verhuizen mee |
+| DELETE | `/api/teams/{naam}` | Team verwijderen, alleen als het leeg is |
 | GET | `/api/diensten` | Alle diensten |
 | GET | `/api/diensten/{id}/indeling` | Per vrijwilliger of die de dienst kan draaien |
 
@@ -27,7 +34,7 @@ Een prototype waarmee de organisatie van een festival vrijwilligers vastlegt, en
 | `/` | Alle diensten per dag, met per dienst hoeveel vrijwilligers kunnen, niet kunnen of nog informatie missen |
 | `/diensten/{id}` | Wie de dienst kan draaien, wie niet, en waarom |
 | `/vrijwilligers` en `/vrijwilligers/{id}` | Alle vrijwilligers, en per vrijwilliger welke diensten |
-| `/teams/{team}` | Een team, zoals een teamleider het ziet |
+| `/teams/{naam}` | Een team, zoals een teamleider het ziet. Hier voeg je teams toe, wijzig je ze en verwijder je ze |
 
 ## De regels voor het indelen
 
@@ -45,9 +52,11 @@ Op deze volgorde, de eerste die geldt bepaalt de uitkomst:
 - [x] Per vrijwilliger zien welke diensten die kan draaien, met de reden
 - [x] Een teamleider ziet alleen zijn eigen team
 - [x] Migraties met Alembic, tests met een eigen testdatabase
+- [x] Teams toevoegen, bekijken, wijzigen en verwijderen
+- [x] Vrijwilligers verwijderen
 
 ## Nog open
 
 - Een echte login. Nu kan iedereen elk team en elke vrijwilliger bekijken.
 - Vrijwilligers echt inroosteren op een dienst.
-- Vrijwilligers wijzigen en verwijderen.
+- Vrijwilligers wijzigen.

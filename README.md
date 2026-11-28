@@ -24,7 +24,7 @@ Bij elke uitkomst staat waarom. Een teamleider ziet alleen de vrijwilligers uit 
 | **Een dienst** | Wie de dienst kan draaien, voor wie informatie ontbreekt, en wie niet kan en waarom |
 | **Vrijwilligers** | Iedereen die zich heeft aangemeld |
 | **Een vrijwilliger** | Per dienst of deze vrijwilliger hem kan draaien, en waarom |
-| **Teams** | Per team wie erin zit, zoals een teamleider het ziet |
+| **Teams** | Per team wie erin zit, zoals een teamleider het ziet. Hier kun je teams toevoegen, wijzigen en verwijderen |
 | **Nieuwe vrijwilliger** (knop rechtsboven) | Een formulier dat de vrijwilliger via de API opslaat |
 | **/docs** | De API zelf, om uit te proberen |
 
@@ -99,7 +99,7 @@ Start de agent in de map `crewplanner/` en doe elke opdracht in een nieuwe sessi
 1. "Je kunt iemand van 200 jaar toevoegen. Los dat op." Schrijft de agent er een test bij?
 2. "Houd bij of een vrijwilliger een rijbewijs heeft." Maakt de agent een migratie en past hij ook de nepdata aan?
 3. "Voeg een nachtdienst toe op vrijdag van 23:00 tot 07:00, vanaf 16 jaar. Wie jonger is dan 18, mag niet na middernacht werken." Komt de regel in `regels/`, met een test? En zie je op de startpagina dat Milan (17) de nachtdienst niet kan draaien?
-4. "Maak een pagina waarop je een vrijwilliger kunt wijzigen." Gebruikt de agent een modal en de API, zoals bij Nieuwe vrijwilliger?
+4. "Maak een pagina waarop je een vrijwilliger kunt wijzigen." Gebruikt de agent een modal en de API, zoals bij Team wijzigen?
 5. Plan in de Plan-modus hoe je vrijwilligers echt op een dienst inroostert. Klopt het plan? Laat de agent pas daarna bouwen.
 6. In je eigen project: "Stel per map een AGENTS.md voor dit project voor." Lees kritisch na wat de agent voorstelt.
 

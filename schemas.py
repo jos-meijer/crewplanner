@@ -1,9 +1,6 @@
-from typing import Literal, get_args
+import re
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
-
-Team = Literal["bar", "kassa", "opbouw", "informatie"]
-TEAMS = list(get_args(Team))
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 
 class VrijwilligerBase(BaseModel):
@@ -11,7 +8,7 @@ class VrijwilligerBase(BaseModel):
 
     naam: str = Field(min_length=1, max_length=100)
     email: EmailStr = Field(max_length=120)
-    team: Team
+    team: str = Field(min_length=1, max_length=20)
     leeftijd: int | None = Field(default=None, ge=0)
     heeft_ehbo: bool = False
 
@@ -21,6 +18,29 @@ class VrijwilligerCreate(VrijwilligerBase):
 
 
 class VrijwilligerResponse(VrijwilligerBase):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+
+
+class TeamBase(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    naam: str = Field(min_length=1, max_length=20)
+
+    @field_validator("naam")
+    @classmethod
+    def naam_in_kleine_letters(cls, naam: str) -> str:
+        if not re.fullmatch(r"[\w -]+", naam):
+            raise ValueError("Gebruik alleen letters, cijfers, spaties en streepjes.")
+        return naam.lower()
+
+
+class TeamCreate(TeamBase):
+    pass
+
+
+class TeamResponse(TeamBase):
     model_config = ConfigDict(from_attributes=True)
 
     id: int

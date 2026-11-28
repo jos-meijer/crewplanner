@@ -3,7 +3,7 @@ import asyncio
 from sqlalchemy import delete
 
 from database import AsyncSessionLocal, engine
-from models import Vrijwilliger
+from models import STANDAARDTEAMS, Team, Vrijwilliger
 
 NEPDATA = [
     {"naam": "Sanne de Boer", "email": "sanne@voorbeeld.nl", "team": "bar", "leeftijd": 22, "heeft_ehbo": True},
@@ -17,10 +17,13 @@ NEPDATA = [
 async def vul_database():
     async with AsyncSessionLocal() as db:
         await db.execute(delete(Vrijwilliger))
+        await db.execute(delete(Team))
+        db.add_all(Team(naam=naam) for naam in STANDAARDTEAMS)
+        await db.flush()
         db.add_all(Vrijwilliger(**gegevens) for gegevens in NEPDATA)
         await db.commit()
     await engine.dispose()
-    print(f"De database is gevuld met {len(NEPDATA)} vrijwilligers (nepdata).")
+    print(f"De database is gevuld met {len(STANDAARDTEAMS)} teams en {len(NEPDATA)} vrijwilligers (nepdata).")
 
 
 if __name__ == "__main__":

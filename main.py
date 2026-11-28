@@ -13,10 +13,11 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from database import DbSession, engine
 from regels.diensten import DIENSTEN
 from regels.indeling import KAN_INGEDEELD_WORDEN, KAN_NIET, ONVOLDOENDE_INFORMATIE, REGELS, beoordeel, indeling, telling
-from routers import diensten, vrijwilligers
+from routers import diensten, teams, vrijwilligers
 from routers.diensten import dienst_of_404
+from routers.teams import alle_teams, team_of_404
 from routers.vrijwilligers import alle_vrijwilligers, vrijwilliger_of_404
-from schemas import TEAMS, Team, nederlandse_foutmeldingen
+from schemas import nederlandse_foutmeldingen
 
 
 @asynccontextmanager
@@ -30,7 +31,6 @@ app = FastAPI(title="Crewplanner", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 templates = Jinja2Templates(directory="templates")
-templates.env.globals["TEAMS"] = TEAMS
 templates.env.globals["REGELS"] = REGELS
 templates.env.globals["KLEUR"] = {
     KAN_INGEDEELD_WORDEN: "success",
@@ -45,6 +45,7 @@ templates.env.globals["KORT"] = {
 
 app.include_router(vrijwilligers.router, prefix="/api/vrijwilligers", tags=["vrijwilligers"])
 app.include_router(diensten.router, prefix="/api/diensten", tags=["diensten"])
+app.include_router(teams.router, prefix="/api/teams", tags=["teams"])
 
 
 @app.middleware("http")
@@ -106,14 +107,25 @@ async def vrijwilliger_pagina(request: Request, vrijwilliger_id: int, db: DbSess
 
 
 @app.get("/teams", include_in_schema=False, name="teams")
-async def teams():
-    return RedirectResponse(url=f"/teams/{TEAMS[0]}")
+async def teams(request: Request, db: DbSession):
+    alle = await alle_teams(db)
+    if alle:
+        return RedirectResponse(url=f"/teams/{alle[0].naam}")
+    return templates.TemplateResponse(request, "team.html", {"title": "Teams", "teams": alle, "team": None, "leden": []})
 
 
-@app.get("/teams/{team}", include_in_schema=False, name="team")
-async def team_pagina(request: Request, team: Team, db: DbSession):
+@app.get("/teams/{naam}", include_in_schema=False, name="team")
+async def team_pagina(request: Request, naam: str, db: DbSession):
+    team = await team_of_404(db, naam)
     return templates.TemplateResponse(
-        request, "team.html", {"title": f"Team {team.capitalize()}", "team": team, "leden": await alle_vrijwilligers(db, team)}
+        request,
+        "team.html",
+        {
+            "title": f"Team {team.naam.capitalize()}",
+            "teams": await alle_teams(db),
+            "team": team,
+            "leden": await alle_vrijwilligers(db, team.naam),
+        },
     )
 
 

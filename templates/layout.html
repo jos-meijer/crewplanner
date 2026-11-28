@@ -122,11 +122,7 @@
                             </div>
                             <div class="mb-3">
                                 <label for="team" class="form-label">Team</label>
-                                <select class="form-select" id="team" name="team">
-                                    {% for team in TEAMS %}
-                                        <option value="{{ team }}">{{ team | capitalize }}</option>
-                                    {% endfor %}
-                                </select>
+                                <select class="form-select" id="team" name="team"></select>
                                 <div class="invalid-feedback"></div>
                             </div>
                             <div class="mb-3">

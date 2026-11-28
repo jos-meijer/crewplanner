@@ -120,3 +120,20 @@ async def test_ontbrekend_veld_is_verplicht(client: AsyncClient):
     fout = response.json()["detail"][0]
     assert fout["loc"][-1] == "email"
     assert fout["msg"] == "Dit veld is verplicht."
+
+
+@pytest.mark.anyio
+async def test_vrijwilliger_verwijderen(client: AsyncClient):
+    nieuw = await voeg_vrijwilliger_toe(client)
+
+    response = await client.delete(f"/api/vrijwilligers/{nieuw['id']}")
+
+    assert response.status_code == 204
+    assert (await client.get(f"/api/vrijwilligers/{nieuw['id']}")).status_code == 404
+
+
+@pytest.mark.anyio
+async def test_onbekende_vrijwilliger_verwijderen_geeft_404(client: AsyncClient):
+    response = await client.delete("/api/vrijwilligers/999")
+
+    assert response.status_code == 404
