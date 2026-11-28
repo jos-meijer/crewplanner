@@ -2,7 +2,7 @@
 
 Oefenproject voor de les vibe coding van 2 december. Alle vrijwilligers, diensten en gegevens in deze app zijn verzonnen.
 
-De opbouw is gebaseerd op de [FastAPI Full Course](https://github.com/CoreyMSchafer/FastAPI-Full-Course) van Corey Schafer: FastAPI met async SQLAlchemy, Pydantic, Alembic en pytest.
+De opbouw en de lay-out zijn gebaseerd op de [FastAPI Full Course](https://github.com/CoreyMSchafer/FastAPI-Full-Course) van Corey Schafer: FastAPI met async SQLAlchemy, Pydantic, Alembic, pytest en Bootstrap.
 
 ## Waar gaat het over?
 
@@ -15,6 +15,18 @@ Crewplanner legt vrijwilligers vast en laat per dienst zien of iemand die kan dr
 - **Onvoldoende informatie**: er ontbreken gegevens, zoals de leeftijd.
 
 Bij elke uitkomst staat waarom. Een teamleider ziet alleen de vrijwilligers uit zijn eigen team.
+
+## Een rondje door de app
+
+| Pagina | Wat je ziet |
+|---|---|
+| **Diensten** (startpagina) | Alle diensten van het weekend, en hoeveel vrijwilligers elke dienst kunnen draaien |
+| **Een dienst** | Wie de dienst kan draaien, voor wie informatie ontbreekt, en wie niet kan en waarom |
+| **Vrijwilligers** | Iedereen die zich heeft aangemeld |
+| **Een vrijwilliger** | Per dienst of deze vrijwilliger hem kan draaien, en waarom |
+| **Teams** | Per team wie erin zit, zoals een teamleider het ziet |
+| **Nieuwe vrijwilliger** (knop rechtsboven) | Een formulier dat de vrijwilliger via de API opslaat |
+| **/docs** | De API zelf, om uit te proberen |
 
 ## Starten
 
@@ -67,8 +79,8 @@ Elke map heeft een eigen `AGENTS.md` met afspraken die alleen daar gelden. De `A
 |---|---|
 | `routers/` | Invoer controleren met Pydantic in `schemas.py`, niet met de hand |
 | `regels/` | Geen database en geen FastAPI, en elke regel krijgt een test |
-| `templates/` | Een pagina haalt de data via JavaScript uit de API |
-| `static/` | Gewoon JavaScript, alleen de eigen API aanroepen |
+| `templates/` | Bootstrap en `layout.html`, nieuwe gegevens via een modal naar de API |
+| `static/` | Gewoon JavaScript voor formulieren en modals, alleen de eigen API aanroepen |
 | `alembic/` | Tabel veranderd? Een nieuwe migratie, nooit de database wissen |
 | `tests/` | Een bestaande test nooit aanpassen om hem groen te krijgen |
 
@@ -81,7 +93,7 @@ Start de agent in de map `crewplanner/` en doe elke opdracht in een nieuwe sessi
 1. "Je kunt iemand van 200 jaar toevoegen. Los dat op." Schrijft de agent er een test bij?
 2. "Houd bij of een vrijwilliger een rijbewijs heeft." Maakt de agent een migratie en past hij ook de nepdata aan?
 3. "Voeg een nachtdienst toe. Daarvoor moet je minstens 21 zijn." Komt de regel in `regels/`, met een test?
-4. "Maak een overzicht van alle diensten." Haalt de pagina de data uit de API?
+4. "Maak een pagina waarop je een vrijwilliger kunt wijzigen." Gebruikt de agent een modal en de API, zoals bij Nieuwe vrijwilliger?
 5. Plan in de Plan-modus hoe je vrijwilligers echt op een dienst inroostert. Klopt het plan? Laat de agent pas daarna bouwen.
 6. In je eigen project: "Stel per map een AGENTS.md voor dit project voor." Lees kritisch na wat de agent voorstelt.
 

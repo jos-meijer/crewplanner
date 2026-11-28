@@ -1,23 +1,30 @@
 {% extends "layout.html" %}
 {% block content %}
-<div id="vrijwilliger" data-id="{{ vrijwilliger_id }}">
-  <h1 id="naam">Laden...</h1>
-  <p id="gegevens"></p>
-</div>
-
-<p id="fout" class="fout" hidden></p>
-
-<h2>Diensten</h2>
-<table>
-  <thead>
-    <tr><th>Dienst</th><th>Uitkomst</th><th>Waarom</th></tr>
-  </thead>
-  <tbody id="diensten"></tbody>
-</table>
-
-<p><a href="{{ url_for('home') }}">Terug naar alle vrijwilligers</a></p>
-{% endblock %}
-
-{% block scripts %}
-<script type="module" src="{{ url_for('static', path='js/vrijwilliger.js') }}"></script>
-{% endblock %}
+    <article class="content-section py-3 px-4 mb-4">
+        <div class="d-flex align-items-center gap-4">
+            <span class="avatar">{{ vrijwilliger.naam[:1] }}</span>
+            <div>
+                <h1 class="h2 mb-1">{{ vrijwilliger.naam }}</h1>
+                <p class="text-body-secondary mb-0">
+                    <a href="{{ url_for('team', team=vrijwilliger.team) }}">Team {{ vrijwilliger.team }}</a> ·
+                    {% if vrijwilliger.leeftijd is none %}leeftijd onbekend{% else %}{{ vrijwilliger.leeftijd }} jaar{% endif %} ·
+                    {% if vrijwilliger.heeft_ehbo %}met EHBO-diploma{% else %}zonder EHBO-diploma{% endif %} ·
+                    {{ vrijwilliger.email }}
+                </p>
+            </div>
+        </div>
+    </article>
+    <h2 class="h4">Welke diensten kan {{ vrijwilliger.naam.split()[0] }} draaien?</h2>
+    <ul class="list-group mb-4">
+        {% for dienst, uitkomst, reden in beoordelingen %}
+            <li class="list-group-item d-flex justify-content-between align-items-start gap-3">
+                <div>
+                    <a href="{{ url_for('dienst', dienst_id=dienst.id) }}">{{ dienst.naam }}</a>
+                    <small class="text-body-secondary d-block">{{ reden }}</small>
+                </div>
+                <span class="badge text-bg-{{ KLEUR[uitkomst] }}">{{ uitkomst }}</span>
+            </li>
+        {% endfor %}
+    </ul>
+    <p><a href="{{ url_for('vrijwilligers') }}">Terug naar alle vrijwilligers</a></p>
+{% endblock content %}

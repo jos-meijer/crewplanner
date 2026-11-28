@@ -1,6 +1,6 @@
 from models import Vrijwilliger
 from regels.diensten import Dienst
-from regels.indeling import beoordeel
+from regels.indeling import aantal_dat_kan, beoordeel
 
 BARDIENST = Dienst("Bar vrijdagavond", 18, False, "open")
 EHBO_POST = Dienst("EHBO-post zaterdag", 18, True, "open")
@@ -48,3 +48,8 @@ def test_volle_dienst_kan_niet():
     uitkomst, reden = beoordeel(vrijwilliger(30), volle_dienst)
     assert uitkomst == "Kan niet"
     assert "vol" in reden
+
+
+def test_aantal_dat_de_bardienst_kan_draaien():
+    vrijwilligers = [vrijwilliger(22), vrijwilliger(17), vrijwilliger(None)]
+    assert aantal_dat_kan(BARDIENST, vrijwilligers) == 1

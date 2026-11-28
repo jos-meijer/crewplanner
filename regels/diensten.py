@@ -7,12 +7,24 @@ class Dienst:
     minimale_leeftijd: int
     ehbo_nodig: bool
     status: str
+    wanneer: str = ""
+
+    @property
+    def id(self) -> str:
+        return self.naam.lower().replace(" ", "-")
 
 
 DIENSTEN = [
-    Dienst("Opbouw donderdag", 16, False, "open"),
-    Dienst("Bar vrijdagavond", 18, False, "open"),
-    Dienst("Kassa zaterdag", 16, False, "open"),
-    Dienst("EHBO-post zaterdag", 18, True, "open"),
-    Dienst("Afbouw zondag", 16, False, "vol"),
+    Dienst("Opbouw donderdag", 16, False, "open", "donderdag 09:00 - 17:00"),
+    Dienst("Bar vrijdagavond", 18, False, "open", "vrijdag 20:00 - 02:00"),
+    Dienst("Kassa zaterdag", 16, False, "open", "zaterdag 11:00 - 19:00"),
+    Dienst("EHBO-post zaterdag", 18, True, "open", "zaterdag 12:00 - 00:00"),
+    Dienst("Afbouw zondag", 16, False, "vol", "zondag 10:00 - 16:00"),
 ]
+
+
+def dienst_met_id(dienst_id):
+    for dienst in DIENSTEN:
+        if dienst.id == dienst_id:
+            return dienst
+    return None

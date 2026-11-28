@@ -7,7 +7,7 @@ Een prototype waarmee de organisatie van een festival vrijwilligers vastlegt, en
 ## Domeinmodel
 
 - **Vrijwilliger** (tabel): naam, e-mailadres, team, leeftijd (mag leeg), wel of geen EHBO-diploma
-- **Dienst**: een vaste lijst in `regels/diensten.py`. Naam, minimale leeftijd, of er een EHBO-diploma nodig is, status (open of vol)
+- **Dienst**: een vaste lijst in `regels/diensten.py`. Naam, wanneer, minimale leeftijd, of er een EHBO-diploma nodig is, status (open of vol)
 
 ## API
 
@@ -17,6 +17,17 @@ Een prototype waarmee de organisatie van een festival vrijwilligers vastlegt, en
 | POST | `/api/vrijwilligers` | Vrijwilliger toevoegen |
 | GET | `/api/vrijwilligers/{id}` | Eén vrijwilliger |
 | GET | `/api/vrijwilligers/{id}/diensten` | Per dienst of de vrijwilliger die kan draaien |
+| GET | `/api/diensten` | Alle diensten |
+| GET | `/api/diensten/{id}/indeling` | Per vrijwilliger of die de dienst kan draaien |
+
+## Pagina's
+
+| Pad | Wat |
+|---|---|
+| `/` | Alle diensten, met hoeveel vrijwilligers ze kunnen draaien |
+| `/diensten/{id}` | Wie de dienst kan draaien, wie niet, en waarom |
+| `/vrijwilligers` en `/vrijwilligers/{id}` | Alle vrijwilligers, en per vrijwilliger welke diensten |
+| `/teams/{team}` | Een team, zoals een teamleider het ziet |
 
 ## De regels voor het indelen
 

@@ -1,18 +1,27 @@
 {% extends "layout.html" %}
 {% block content %}
-<h1>Vrijwilligers</h1>
-<p>Deel de vrijwilligers van het festival in voor hun diensten.</p>
-
-<table>
-  <thead>
-    <tr><th>Naam</th><th>Team</th><th>Leeftijd</th></tr>
-  </thead>
-  <tbody id="vrijwilligers">
-    <tr><td colspan="3" class="klein">Laden...</td></tr>
-  </tbody>
-</table>
-{% endblock %}
-
-{% block scripts %}
-<script type="module" src="{{ url_for('static', path='js/home.js') }}"></script>
-{% endblock %}
+    <h1 class="mb-1">Diensten</h1>
+    <p class="text-body-secondary mb-4">Festival in het weekend · {{ totaal }} vrijwilligers aangemeld</p>
+    {% for regel in overzicht %}
+        {% set dienst = regel.dienst %}
+        <article class="content-section py-3 px-4 mb-4">
+            <div class="article-metadata mb-2 d-flex justify-content-between">
+                <small class="text-body-secondary">{{ dienst.wanneer }}</small>
+                {% if dienst.status == "vol" %}
+                    <span class="badge text-bg-secondary">Vol</span>
+                {% else %}
+                    <span class="badge text-bg-success">Open</span>
+                {% endif %}
+            </div>
+            <h2>
+                <a class="article-title" href="{{ url_for('dienst', dienst_id=dienst.id) }}">{{ dienst.naam }}</a>
+            </h2>
+            <p class="mb-1">
+                Vanaf {{ dienst.minimale_leeftijd }} jaar{% if dienst.ehbo_nodig %} · EHBO-diploma nodig{% endif %}
+            </p>
+            <p class="mb-0">
+                <a href="{{ url_for('dienst', dienst_id=dienst.id) }}">{{ regel.aantal }} van de {{ totaal }} vrijwilligers kunnen deze dienst draaien</a>
+            </p>
+        </article>
+    {% endfor %}
+{% endblock content %}

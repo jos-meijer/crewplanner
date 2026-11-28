@@ -1,16 +1,20 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request, status
+from fastapi.responses import RedirectResponse
 from fastapi.exception_handlers import http_exception_handler, request_validation_exception_handler
 from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from sqlalchemy import text
+from sqlalchemy import select, text
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+import models
 from database import DbSession, engine
-from routers import vrijwilligers
-from schemas import TEAMS
+from regels.diensten import DIENSTEN, dienst_met_id
+from regels.indeling import KAN_INGEDEELD_WORDEN, KAN_NIET, ONVOLDOENDE_INFORMATIE, aantal_dat_kan, beoordeel, indeling
+from routers import diensten, vrijwilligers
+from schemas import TEAMS, Team
 
 
 @asynccontextmanager
@@ -24,8 +28,15 @@ app = FastAPI(title="Crewplanner", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 templates = Jinja2Templates(directory="templates")
+templates.env.globals["TEAMS"] = TEAMS
+templates.env.globals["KLEUR"] = {
+    KAN_INGEDEELD_WORDEN: "success",
+    KAN_NIET: "danger",
+    ONVOLDOENDE_INFORMATIE: "warning",
+}
 
 app.include_router(vrijwilligers.router, prefix="/api/vrijwilligers", tags=["vrijwilligers"])
+app.include_router(diensten.router, prefix="/api/diensten", tags=["diensten"])
 
 
 @app.middleware("http")
@@ -46,24 +57,66 @@ async def health(db: DbSession):
     return {"status": "ok"}
 
 
+async def alle_vrijwilligers(db: DbSession, team: str | None = None):
+    query = select(models.Vrijwilliger).order_by(models.Vrijwilliger.naam)
+    if team:
+        query = query.where(models.Vrijwilliger.team == team)
+    result = await db.execute(query)
+    return result.scalars().all()
+
+
 @app.get("/", include_in_schema=False, name="home")
-async def home(request: Request):
-    return templates.TemplateResponse(request, "home.html", {"title": "Vrijwilligers"})
+async def home(request: Request, db: DbSession):
+    vrijwilligers_lijst = await alle_vrijwilligers(db)
+    overzicht = [
+        {"dienst": dienst, "aantal": aantal_dat_kan(dienst, vrijwilligers_lijst)} for dienst in DIENSTEN
+    ]
+    return templates.TemplateResponse(
+        request, "home.html", {"title": "Diensten", "overzicht": overzicht, "totaal": len(vrijwilligers_lijst)}
+    )
 
 
-@app.get("/vrijwilligers/nieuw", include_in_schema=False, name="vrijwilliger_nieuw")
-async def vrijwilliger_nieuw(request: Request):
-    return templates.TemplateResponse(request, "vrijwilliger_nieuw.html", {"title": "Vrijwilliger toevoegen", "teams": TEAMS})
+@app.get("/diensten/{dienst_id}", include_in_schema=False, name="dienst")
+async def dienst_pagina(request: Request, dienst_id: str, db: DbSession):
+    dienst = dienst_met_id(dienst_id)
+    if not dienst:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Dienst niet gevonden")
+    resultaten = indeling(dienst, await alle_vrijwilligers(db))
+    groepen = {
+        uitkomst: [resultaat for resultaat in resultaten if resultaat["uitkomst"] == uitkomst]
+        for uitkomst in (KAN_INGEDEELD_WORDEN, ONVOLDOENDE_INFORMATIE, KAN_NIET)
+    }
+    return templates.TemplateResponse(request, "dienst.html", {"title": dienst.naam, "dienst": dienst, "groepen": groepen})
+
+
+@app.get("/vrijwilligers", include_in_schema=False, name="vrijwilligers")
+async def vrijwilligers_pagina(request: Request, db: DbSession):
+    return templates.TemplateResponse(
+        request, "vrijwilligers.html", {"title": "Vrijwilligers", "vrijwilligers": await alle_vrijwilligers(db)}
+    )
 
 
 @app.get("/vrijwilligers/{vrijwilliger_id}", include_in_schema=False, name="vrijwilliger")
-async def vrijwilliger_pagina(request: Request, vrijwilliger_id: int):
-    return templates.TemplateResponse(request, "vrijwilliger.html", {"title": "Vrijwilliger", "vrijwilliger_id": vrijwilliger_id})
+async def vrijwilliger_pagina(request: Request, vrijwilliger_id: int, db: DbSession):
+    vrijwilliger = await db.get(models.Vrijwilliger, vrijwilliger_id)
+    if not vrijwilliger:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Vrijwilliger niet gevonden")
+    beoordelingen = [(dienst, *beoordeel(vrijwilliger, dienst)) for dienst in DIENSTEN]
+    return templates.TemplateResponse(
+        request, "vrijwilliger.html", {"title": vrijwilliger.naam, "vrijwilliger": vrijwilliger, "beoordelingen": beoordelingen}
+    )
 
 
-@app.get("/teamleider", include_in_schema=False, name="teamleider")
-async def teamleider(request: Request):
-    return templates.TemplateResponse(request, "teamleider.html", {"title": "Voor teamleiders", "teams": TEAMS})
+@app.get("/teams", include_in_schema=False, name="teams")
+async def teams():
+    return RedirectResponse(url=f"/teams/{TEAMS[0]}")
+
+
+@app.get("/teams/{team}", include_in_schema=False, name="team")
+async def team_pagina(request: Request, team: Team, db: DbSession):
+    return templates.TemplateResponse(
+        request, "team.html", {"title": f"Team {team}", "team": team, "leden": await alle_vrijwilligers(db, team)}
+    )
 
 
 @app.exception_handler(StarletteHTTPException)

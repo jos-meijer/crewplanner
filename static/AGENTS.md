@@ -1,6 +1,6 @@
 # Static
 
-- `js/` bevat gewoon JavaScript, zonder framework en zonder build-stap.
-- Roep alleen de eigen API onder `/api` aan, via de functies in `js/api.js`.
+- `js/` bevat gewoon JavaScript, zonder framework en zonder build-stap. Het gebruikt alleen Bootstrap, dat al in `layout.html` geladen wordt.
+- JavaScript is er voor formulieren, modals en het thema. Roep alleen de eigen API onder `/api` aan.
 - Zet tekst op de pagina met `textContent`, nooit met `innerHTML`.
-- Opmaak staat alleen in `css/main.css`.
+- Eigen opmaak staat in `css/main.css`, onder het kopje Crewplanner onderaan.

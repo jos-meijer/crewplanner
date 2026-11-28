@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block content %}
+    <article class="content-section py-3 px-4 mb-4">
+        <div class="article-metadata mb-2">
+            <small class="text-body-secondary">{{ dienst.wanneer }}</small>
+        </div>
+        <h1 class="h2">{{ dienst.naam }}</h1>
+        <p class="mb-0">
+            Vanaf {{ dienst.minimale_leeftijd }} jaar{% if dienst.ehbo_nodig %} · EHBO-diploma nodig{% endif %}
+            {% if dienst.status == "vol" %} · <span class="badge text-bg-secondary">Vol</span>{% endif %}
+        </p>
+    </article>
+    {% for uitkomst, resultaten in groepen.items() %}
+        <h2 class="h4 mt-4">
+            <span class="badge text-bg-{{ KLEUR[uitkomst] }}">{{ uitkomst }}</span>
+            <small class="text-body-secondary">({{ resultaten | length }})</small>
+        </h2>
+        {% if resultaten %}
+            <ul class="list-group mb-3">
+                {% for resultaat in resultaten %}
+                    {% set vrijwilliger = resultaat.vrijwilliger %}
+                    <li class="list-group-item d-flex align-items-center gap-3">
+                        <span class="avatar avatar-sm">{{ vrijwilliger.naam[:1] }}</span>
+                        <div>
+                            <a href="{{ url_for('vrijwilliger', vrijwilliger_id=vrijwilliger.id) }}">{{ vrijwilliger.naam }}</a>
+                            <small class="text-body-secondary d-block">{{ resultaat.reden }}</small>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-body-secondary">Niemand.</p>
+        {% endif %}
+    {% endfor %}
+    <p class="mt-4"><a href="{{ url_for('home') }}">Terug naar alle diensten</a></p>
+{% endblock content %}

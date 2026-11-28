@@ -1,9 +1,11 @@
 import pytest
 from httpx import AsyncClient
 
+from tests.conftest import voeg_vrijwilliger_toe
+
 
 @pytest.mark.anyio
-@pytest.mark.parametrize("pad", ["/", "/vrijwilligers/nieuw", "/vrijwilligers/1", "/teamleider"])
+@pytest.mark.parametrize("pad", ["/", "/diensten/bar-vrijdagavond", "/vrijwilligers", "/teams/bar"])
 async def test_pagina_laadt(client: AsyncClient, pad: str):
     response = await client.get(pad)
 
@@ -12,8 +14,36 @@ async def test_pagina_laadt(client: AsyncClient, pad: str):
 
 
 @pytest.mark.anyio
-async def test_onbekende_pagina_toont_foutpagina(client: AsyncClient):
-    response = await client.get("/bestaat-niet")
+async def test_vrijwilligerpagina_toont_naam(client: AsyncClient):
+    nieuw = await voeg_vrijwilliger_toe(client, naam="Milan Visser")
+
+    response = await client.get(f"/vrijwilligers/{nieuw['id']}")
+
+    assert "Milan Visser" in response.text
+
+
+@pytest.mark.anyio
+async def test_dienstpagina_deelt_vrijwilligers_in(client: AsyncClient):
+    await voeg_vrijwilliger_toe(client, naam="Milan Visser", leeftijd=17)
+
+    response = await client.get("/diensten/bar-vrijdagavond")
+
+    assert "Milan Visser" in response.text
+    assert "Voor deze dienst moet je minstens 18 zijn" in response.text
+
+
+@pytest.mark.anyio
+async def test_teams_stuurt_door_naar_eerste_team(client: AsyncClient):
+    response = await client.get("/teams")
+
+    assert response.status_code == 307
+    assert response.headers["location"] == "/teams/bar"
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("pad", ["/bestaat-niet", "/diensten/bestaat-niet", "/vrijwilligers/999"])
+async def test_onbekende_pagina_toont_foutpagina(client: AsyncClient, pad: str):
+    response = await client.get(pad)
 
     assert response.status_code == 404
     assert "Fout 404" in response.text

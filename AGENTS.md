@@ -2,13 +2,13 @@
 
 ## Project
 
-Crewplanner, een prototype in FastAPI met async SQLAlchemy, Pydantic, Alembic en SQLite. De pagina's zijn Jinja-templates, en JavaScript haalt de data op uit de API. Waar het over gaat staat in `README.md`, het plan en de stand van zaken in `plan.md`. Alle data is nepdata.
+Crewplanner, een prototype in FastAPI met async SQLAlchemy, Pydantic, Alembic en SQLite. De pagina's zijn Jinja-templates met Bootstrap, net als in de FastAPI Full Course van Corey Schafer. Nieuwe gegevens gaan via JavaScript naar de API. Waar het over gaat staat in `README.md`, het plan en de stand van zaken in `plan.md`. Alle data is nepdata.
 
 ## Opbouw
 
 Elke map heeft een eigen `AGENTS.md` met de afspraken die alleen daar gelden.
 
-- `main.py`: de app, de HTML-pagina's en de foutpagina's
+- `main.py`: de app, de HTML-pagina's (die hun data zelf uit de database halen) en de foutpagina's
 - `config.py`: instellingen uit `.env`
 - `database.py`: de verbinding met de database
 - `models.py`: de tabellen

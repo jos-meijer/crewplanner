@@ -24,7 +24,24 @@ class VrijwilligerResponse(VrijwilligerBase):
     id: int
 
 
+class DienstResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    naam: str
+    wanneer: str
+    minimale_leeftijd: int
+    ehbo_nodig: bool
+    status: str
+
+
 class DienstBeoordeling(BaseModel):
     dienst: str
+    uitkomst: str
+    reden: str
+
+
+class Indeling(BaseModel):
+    vrijwilliger: VrijwilligerResponse
     uitkomst: str
     reden: str

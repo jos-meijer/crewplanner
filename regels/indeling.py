@@ -13,3 +13,15 @@ def beoordeel(vrijwilliger, dienst):
     if vrijwilliger.leeftijd < dienst.minimale_leeftijd:
         return KAN_NIET, f"Voor deze dienst moet je minstens {dienst.minimale_leeftijd} zijn"
     return KAN_INGEDEELD_WORDEN, "Voldoet aan alle voorwaarden"
+
+
+def indeling(dienst, vrijwilligers):
+    resultaten = []
+    for vrijwilliger in vrijwilligers:
+        uitkomst, reden = beoordeel(vrijwilliger, dienst)
+        resultaten.append({"vrijwilliger": vrijwilliger, "uitkomst": uitkomst, "reden": reden})
+    return resultaten
+
+
+def aantal_dat_kan(dienst, vrijwilligers):
+    return sum(1 for resultaat in indeling(dienst, vrijwilligers) if resultaat["uitkomst"] == KAN_INGEDEELD_WORDEN)
