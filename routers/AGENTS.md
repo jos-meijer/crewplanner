@@ -1,0 +1,6 @@
+# Routers
+
+- Hier staat de API. Elke router hoort bij één onderdeel en wordt in `main.py` onder `/api` gekoppeld.
+- Elke route heeft een `response_model` uit `schemas.py`.
+- Controleer invoer in `schemas.py` met Pydantic, niet met de hand in de route.
+- Gebruik `DbSession` uit `database.py` voor de database, en geef een 404 met een Nederlandse melding als iets niet bestaat.

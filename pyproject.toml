@@ -1,0 +1,25 @@
+[project]
+name = "crewplanner"
+version = "0.1.0"
+description = "Oefenproject: festivalvrijwilligers indelen in diensten"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "aiosqlite>=0.22.1",
+    "alembic>=1.20.1",
+    "fastapi[standard]>=0.165.0",
+    "greenlet>=3.5.6",
+    "pydantic-settings>=2.16.3",
+    "sqlalchemy>=2.1.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

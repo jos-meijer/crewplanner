@@ -1,0 +1,50 @@
+from models import Vrijwilliger
+from regels.diensten import Dienst
+from regels.indeling import beoordeel
+
+BARDIENST = Dienst("Bar vrijdagavond", 18, False, "open")
+EHBO_POST = Dienst("EHBO-post zaterdag", 18, True, "open")
+
+
+def vrijwilliger(leeftijd, heeft_ehbo=False):
+    return Vrijwilliger(naam="Sanne", email="sanne@voorbeeld.nl", team="bar", leeftijd=leeftijd, heeft_ehbo=heeft_ehbo)
+
+
+def test_volwassene_kan_bardienst_draaien():
+    uitkomst, reden = beoordeel(vrijwilliger(22), BARDIENST)
+    assert uitkomst == "Kan ingedeeld worden"
+
+
+def test_achttienjarige_kan_bardienst_draaien():
+    uitkomst, reden = beoordeel(vrijwilliger(18), BARDIENST)
+    assert uitkomst == "Kan ingedeeld worden"
+
+
+def test_zeventienjarige_kan_geen_bardienst_draaien():
+    uitkomst, reden = beoordeel(vrijwilliger(17), BARDIENST)
+    assert uitkomst == "Kan niet"
+    assert "18" in reden
+
+
+def test_zonder_leeftijd_is_er_onvoldoende_informatie():
+    uitkomst, reden = beoordeel(vrijwilliger(None), BARDIENST)
+    assert uitkomst == "Onvoldoende informatie"
+    assert "leeftijd" in reden
+
+
+def test_zonder_ehbo_diploma_geen_ehbo_post():
+    uitkomst, reden = beoordeel(vrijwilliger(30), EHBO_POST)
+    assert uitkomst == "Kan niet"
+    assert "EHBO" in reden
+
+
+def test_met_ehbo_diploma_wel_ehbo_post():
+    uitkomst, reden = beoordeel(vrijwilliger(30, heeft_ehbo=True), EHBO_POST)
+    assert uitkomst == "Kan ingedeeld worden"
+
+
+def test_volle_dienst_kan_niet():
+    volle_dienst = Dienst("Afbouw zondag", 16, False, "vol")
+    uitkomst, reden = beoordeel(vrijwilliger(30), volle_dienst)
+    assert uitkomst == "Kan niet"
+    assert "vol" in reden

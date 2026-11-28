@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block content %}
+<div id="vrijwilliger" data-id="{{ vrijwilliger_id }}">
+  <h1 id="naam">Laden...</h1>
+  <p id="gegevens"></p>
+</div>
+
+<p id="fout" class="fout" hidden></p>
+
+<h2>Diensten</h2>
+<table>
+  <thead>
+    <tr><th>Dienst</th><th>Uitkomst</th><th>Waarom</th></tr>
+  </thead>
+  <tbody id="diensten"></tbody>
+</table>
+
+<p><a href="{{ url_for('home') }}">Terug naar alle vrijwilligers</a></p>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', path='js/vrijwilliger.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1>Vrijwilliger toevoegen</h1>
+
+<p id="fout" class="fout" hidden></p>
+
+<form id="formulier">
+  <label>Naam <input name="naam" required></label>
+  <label>E-mailadres <input name="email" type="email" required></label>
+  <label>Team
+    <select name="team">
+      {% for team in teams %}
+      <option>{{ team }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Leeftijd (mag leeg) <input name="leeftijd" type="number" min="0"></label>
+  <label><input type="checkbox" name="heeft_ehbo"> Heeft een EHBO-diploma</label>
+  <button>Opslaan</button>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', path='js/vrijwilliger_nieuw.js') }}"></script>
+{% endblock %}

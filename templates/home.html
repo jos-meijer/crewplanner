@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1>Vrijwilligers</h1>
+<p>Deel de vrijwilligers van het festival in voor hun diensten.</p>
+
+<table>
+  <thead>
+    <tr><th>Naam</th><th>Team</th><th>Leeftijd</th></tr>
+  </thead>
+  <tbody id="vrijwilligers">
+    <tr><td colspan="3" class="klein">Laden...</td></tr>
+  </tbody>
+</table>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', path='js/home.js') }}"></script>
+{% endblock %}
