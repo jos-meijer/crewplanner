@@ -2,26 +2,50 @@
 {% block content %}
     <h1 class="mb-1">Diensten</h1>
     <p class="text-body-secondary mb-4">Festival in het weekend · {{ totaal }} vrijwilligers aangemeld</p>
-    {% for regel in overzicht %}
-        {% set dienst = regel.dienst %}
-        <article class="content-section py-3 px-4 mb-4">
-            <div class="article-metadata mb-2 d-flex justify-content-between">
-                <small class="text-body-secondary">{{ dienst.wanneer }}</small>
-                {% if dienst.status == "vol" %}
-                    <span class="badge text-bg-secondary">Vol</span>
-                {% else %}
-                    <span class="badge text-bg-success">Open</span>
-                {% endif %}
-            </div>
-            <h2>
-                <a class="article-title" href="{{ url_for('dienst', dienst_id=dienst.id) }}">{{ dienst.naam }}</a>
-            </h2>
-            <p class="mb-1">
-                Vanaf {{ dienst.minimale_leeftijd }} jaar{% if dienst.ehbo_nodig %} · EHBO-diploma nodig{% endif %}
-            </p>
-            <p class="mb-0">
-                <a href="{{ url_for('dienst', dienst_id=dienst.id) }}">{{ regel.aantal }} van de {{ totaal }} vrijwilligers kunnen deze dienst draaien</a>
-            </p>
-        </article>
+    {% for dag, regels in per_dag.items() %}
+        <section class="content-section mb-4">
+            <h2 class="h5 px-4 pt-3 pb-2 mb-0 border-bottom">{{ dag | capitalize }}</h2>
+            <ul class="list-group list-group-flush rounded-bottom">
+                {% for regel in regels %}
+                    {% set dienst = regel.dienst %}
+                    <li class="list-group-item px-4 py-3">
+                        <div class="d-flex flex-column flex-sm-row gap-1 gap-sm-3">
+                            <span class="dienst-tijd text-body-secondary">{{ dienst.tijd }}</span>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-baseline gap-2">
+                                    <a class="article-title fw-semibold" href="{{ url_for('dienst', dienst_id=dienst.id) }}">{{ dienst.naam }}</a>
+                                    {% if dienst.status == "vol" %}<span class="badge text-bg-secondary">Vol</span>{% endif %}
+                                </div>
+                                <small class="text-body-secondary">
+                                    Vanaf {{ dienst.minimale_leeftijd }} jaar{% if dienst.ehbo_nodig %} · EHBO-diploma nodig{% endif %}
+                                </small>
+                                {% if dienst.status == "vol" %}
+                                    <small class="d-block text-body-secondary mt-2">Deze dienst is vol.</small>
+                                {% elif totaal %}
+                                    <div class="progress-stacked indeling-balk mt-2">
+                                        {% for uitkomst, aantal in regel.telling.items() if aantal %}
+                                            <div class="progress"
+                                                 role="progressbar"
+                                                 aria-label="{{ uitkomst }}"
+                                                 aria-valuenow="{{ aantal }}"
+                                                 aria-valuemin="0"
+                                                 aria-valuemax="{{ totaal }}"
+                                                 style="width: {{ aantal / totaal * 100 }}%">
+                                                <div class="progress-bar bg-{{ KLEUR[uitkomst] }}"></div>
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                    <small class="d-block text-body-secondary mt-1">
+                                        {%- for uitkomst, aantal in regel.telling.items() if aantal -%}
+                                            {{ aantal }} {{ KORT[uitkomst][0] if aantal == 1 else KORT[uitkomst][1] }}{% if not loop.last %} · {% endif %}
+                                        {%- endfor -%}
+                                    </small>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
     {% endfor %}
 {% endblock content %}

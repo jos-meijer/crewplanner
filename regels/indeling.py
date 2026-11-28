@@ -23,5 +23,12 @@ def indeling(dienst, vrijwilligers):
     return resultaten
 
 
+def telling(dienst, vrijwilligers):
+    aantallen = {KAN_INGEDEELD_WORDEN: 0, ONVOLDOENDE_INFORMATIE: 0, KAN_NIET: 0}
+    for resultaat in indeling(dienst, vrijwilligers):
+        aantallen[resultaat["uitkomst"]] += 1
+    return aantallen
+
+
 def aantal_dat_kan(dienst, vrijwilligers):
-    return sum(1 for resultaat in indeling(dienst, vrijwilligers) if resultaat["uitkomst"] == KAN_INGEDEELD_WORDEN)
+    return telling(dienst, vrijwilligers)[KAN_INGEDEELD_WORDEN]

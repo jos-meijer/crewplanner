@@ -20,7 +20,7 @@ Bij elke uitkomst staat waarom. Een teamleider ziet alleen de vrijwilligers uit 
 
 | Pagina | Wat je ziet |
 |---|---|
-| **Diensten** (startpagina) | Alle diensten van het weekend, en hoeveel vrijwilligers elke dienst kunnen draaien |
+| **Diensten** (startpagina) | Alle diensten van het weekend per dag, en per dienst hoeveel vrijwilligers die kunnen draaien |
 | **Een dienst** | Wie de dienst kan draaien, voor wie informatie ontbreekt, en wie niet kan en waarom |
 | **Vrijwilligers** | Iedereen die zich heeft aangemeld |
 | **Een vrijwilliger** | Per dienst of deze vrijwilliger hem kan draaien, en waarom |

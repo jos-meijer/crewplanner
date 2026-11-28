@@ -54,3 +54,15 @@ async def test_health(client: AsyncClient):
     response = await client.get("/health")
 
     assert response.json() == {"status": "ok"}
+
+
+@pytest.mark.anyio
+async def test_startpagina_toont_de_diensten_per_dag(client: AsyncClient):
+    await voeg_vrijwilliger_toe(client, naam="Sanne", leeftijd=22)
+    await voeg_vrijwilliger_toe(client, naam="Milan", leeftijd=17)
+
+    response = await client.get("/")
+
+    tekst = response.text
+    assert tekst.index("Donderdag") < tekst.index("Opbouw donderdag") < tekst.index("Vrijdag")
+    assert "1 kan · 1 kan niet" in tekst

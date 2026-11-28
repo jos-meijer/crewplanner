@@ -2,11 +2,11 @@
 {% block content %}
     <article class="content-section py-3 px-4 mb-4">
         <div class="d-flex align-items-center gap-4">
-            <span class="avatar">{{ vrijwilliger.naam[:1] }}</span>
+            <span class="avatar team-{{ vrijwilliger.team }}">{{ vrijwilliger.naam[:1] }}</span>
             <div>
                 <h1 class="h2 mb-1">{{ vrijwilliger.naam }}</h1>
                 <p class="text-body-secondary mb-0">
-                    <a href="{{ url_for('team', team=vrijwilliger.team) }}">Team {{ vrijwilliger.team }}</a> ·
+                    <a href="{{ url_for('team', team=vrijwilliger.team) }}">Team {{ vrijwilliger.team | capitalize }}</a> ·
                     {% if vrijwilliger.leeftijd is none %}leeftijd onbekend{% else %}{{ vrijwilliger.leeftijd }} jaar{% endif %} ·
                     {% if vrijwilliger.heeft_ehbo %}met EHBO-diploma{% else %}zonder EHBO-diploma{% endif %} ·
                     {{ vrijwilliger.email }}

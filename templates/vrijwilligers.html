@@ -4,13 +4,13 @@
     {% for vrijwilliger in vrijwilligers %}
         <article class="content-section py-3 px-4 mb-3">
             <div class="d-flex align-items-center gap-4">
-                <span class="avatar">{{ vrijwilliger.naam[:1] }}</span>
+                <span class="avatar team-{{ vrijwilliger.team }}">{{ vrijwilliger.naam[:1] }}</span>
                 <div class="flex-grow-1">
                     <h2 class="h4 mb-1">
                         <a class="article-title" href="{{ url_for('vrijwilliger', vrijwilliger_id=vrijwilliger.id) }}">{{ vrijwilliger.naam }}</a>
                     </h2>
                     <small class="text-body-secondary">
-                        Team {{ vrijwilliger.team }} ·
+                        Team {{ vrijwilliger.team | capitalize }} ·
                         {% if vrijwilliger.leeftijd is none %}leeftijd onbekend{% else %}{{ vrijwilliger.leeftijd }} jaar{% endif %}
                         {% if vrijwilliger.heeft_ehbo %} · EHBO-diploma{% endif %}
                     </small>

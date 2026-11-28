@@ -13,7 +13,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 import models
 from database import DbSession, engine
 from regels.diensten import DIENSTEN, dienst_met_id
-from regels.indeling import KAN_INGEDEELD_WORDEN, KAN_NIET, ONVOLDOENDE_INFORMATIE, aantal_dat_kan, beoordeel, indeling
+from regels.indeling import KAN_INGEDEELD_WORDEN, KAN_NIET, ONVOLDOENDE_INFORMATIE, beoordeel, indeling, telling
 from routers import diensten, vrijwilligers
 from schemas import TEAMS, Team, nederlandse_foutmeldingen
 
@@ -34,6 +34,11 @@ templates.env.globals["KLEUR"] = {
     KAN_INGEDEELD_WORDEN: "success",
     KAN_NIET: "danger",
     ONVOLDOENDE_INFORMATIE: "warning",
+}
+templates.env.globals["KORT"] = {
+    KAN_INGEDEELD_WORDEN: ("kan", "kunnen"),
+    ONVOLDOENDE_INFORMATIE: ("onvoldoende informatie", "onvoldoende informatie"),
+    KAN_NIET: ("kan niet", "kunnen niet"),
 }
 
 app.include_router(vrijwilligers.router, prefix="/api/vrijwilligers", tags=["vrijwilligers"])
@@ -69,11 +74,13 @@ async def alle_vrijwilligers(db: DbSession, team: str | None = None):
 @app.get("/", include_in_schema=False, name="home")
 async def home(request: Request, db: DbSession):
     vrijwilligers_lijst = await alle_vrijwilligers(db)
-    overzicht = [
-        {"dienst": dienst, "aantal": aantal_dat_kan(dienst, vrijwilligers_lijst)} for dienst in DIENSTEN
-    ]
+    per_dag = {}
+    for dienst in DIENSTEN:
+        per_dag.setdefault(dienst.dag, []).append({"dienst": dienst, "telling": telling(dienst, vrijwilligers_lijst)})
+    for diensten_van_de_dag in per_dag.values():
+        diensten_van_de_dag.sort(key=lambda regel: regel["dienst"].tijd)
     return templates.TemplateResponse(
-        request, "home.html", {"title": "Diensten", "overzicht": overzicht, "totaal": len(vrijwilligers_lijst)}
+        request, "home.html", {"title": "Diensten", "per_dag": per_dag, "totaal": len(vrijwilligers_lijst)}
     )
 
 
@@ -116,7 +123,7 @@ async def teams():
 @app.get("/teams/{team}", include_in_schema=False, name="team")
 async def team_pagina(request: Request, team: Team, db: DbSession):
     return templates.TemplateResponse(
-        request, "team.html", {"title": f"Team {team}", "team": team, "leden": await alle_vrijwilligers(db, team)}
+        request, "team.html", {"title": f"Team {team.capitalize()}", "team": team, "leden": await alle_vrijwilligers(db, team)}
     )
 
 

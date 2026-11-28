@@ -31,6 +31,8 @@ class DienstResponse(BaseModel):
 
     id: str
     naam: str
+    dag: str
+    tijd: str
     wanneer: str
     minimale_leeftijd: int
     ehbo_nodig: bool

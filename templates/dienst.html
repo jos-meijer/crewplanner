@@ -20,7 +20,7 @@
                 {% for resultaat in resultaten %}
                     {% set vrijwilliger = resultaat.vrijwilliger %}
                     <li class="list-group-item d-flex align-items-center gap-3">
-                        <span class="avatar avatar-sm">{{ vrijwilliger.naam[:1] }}</span>
+                        <span class="avatar avatar-sm team-{{ vrijwilliger.team }}">{{ vrijwilliger.naam[:1] }}</span>
                         <div>
                             <a href="{{ url_for('vrijwilliger', vrijwilliger_id=vrijwilliger.id) }}">{{ vrijwilliger.naam }}</a>
                             <small class="text-body-secondary d-block">{{ resultaat.reden }}</small>

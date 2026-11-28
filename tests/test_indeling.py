@@ -1,6 +1,6 @@
 from models import Vrijwilliger
 from regels.diensten import Dienst
-from regels.indeling import aantal_dat_kan, beoordeel
+from regels.indeling import aantal_dat_kan, beoordeel, telling
 
 BARDIENST = Dienst("Bar vrijdagavond", 18, False, "open")
 EHBO_POST = Dienst("EHBO-post zaterdag", 18, True, "open")
@@ -66,3 +66,12 @@ def test_ontbrekend_ehbo_diploma_gaat_voor_onbekende_leeftijd():
     uitkomst, reden = beoordeel(vrijwilliger(None), EHBO_POST)
     assert uitkomst == "Kan niet"
     assert "EHBO" in reden
+
+
+def test_telling_per_uitkomst():
+    vrijwilligers = [vrijwilliger(22), vrijwilliger(30), vrijwilliger(17), vrijwilliger(None)]
+    assert telling(BARDIENST, vrijwilligers) == {
+        "Kan ingedeeld worden": 2,
+        "Onvoldoende informatie": 1,
+        "Kan niet": 1,
+    }

@@ -239,7 +239,7 @@ a.article-title:focus {
   width: var(--article-img-size);
   height: var(--article-img-size);
   border-radius: 50%;
-  background: var(--color-steel);
+  background: var(--team-kleur, var(--color-steel));
   color: #fff;
   font-family: var(--font-heading);
   font-weight: 600;
@@ -251,4 +251,33 @@ a.article-title:focus {
   width: 2.25rem;
   height: 2.25rem;
   font-size: 0.85rem;
+}
+
+.team-bar {
+  --team-kleur: #7a5c8e;
+}
+
+.team-kassa {
+  --team-kleur: #3f7f8c;
+}
+
+.team-opbouw {
+  --team-kleur: #8a6a3f;
+}
+
+.team-informatie {
+  --team-kleur: #527c9f;
+}
+
+.nav-pills {
+  --bs-nav-pills-link-active-bg: var(--color-steel);
+}
+
+.dienst-tijd {
+  min-width: 7.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.indeling-balk {
+  height: 0.5rem;
 }

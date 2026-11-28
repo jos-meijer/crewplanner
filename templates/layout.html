@@ -123,7 +123,7 @@
                                 <label for="team" class="form-label">Team</label>
                                 <select class="form-select" id="team" name="team">
                                     {% for team in TEAMS %}
-                                        <option value="{{ team }}">{{ team }}</option>
+                                        <option value="{{ team }}">{{ team | capitalize }}</option>
                                     {% endfor %}
                                 </select>
                                 <div class="invalid-feedback"></div>
