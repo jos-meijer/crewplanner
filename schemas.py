@@ -1,4 +1,5 @@
 import re
+from collections.abc import Sequence
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
@@ -101,5 +102,5 @@ def nederlandse_melding(fout: dict) -> str:
     return fout["msg"]
 
 
-def nederlandse_foutmeldingen(fouten: list[dict]) -> list[dict]:
+def nederlandse_foutmeldingen(fouten: Sequence[dict]) -> list[dict]:
     return [fout | {"msg": nederlandse_melding(fout)} for fout in fouten]

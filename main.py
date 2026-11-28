@@ -30,18 +30,23 @@ app = FastAPI(title="Crewplanner", lifespan=lifespan)
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
-templates = Jinja2Templates(directory="templates")
-templates.env.globals["REGELS"] = REGELS
-templates.env.globals["KLEUR"] = {
+KLEUR = {
     KAN_INGEDEELD_WORDEN: "success",
     KAN_NIET: "danger",
     ONVOLDOENDE_INFORMATIE: "warning",
 }
-templates.env.globals["KORT"] = {
+KORT = {
     KAN_INGEDEELD_WORDEN: ("kan", "kunnen"),
     ONVOLDOENDE_INFORMATIE: ("onvoldoende informatie", "onvoldoende informatie"),
     KAN_NIET: ("kan niet", "kunnen niet"),
 }
+
+
+def vaste_waarden(_request: Request) -> dict[str, object]:
+    return {"KLEUR": KLEUR, "KORT": KORT, "REGELS": REGELS}
+
+
+templates = Jinja2Templates(directory="templates", context_processors=[vaste_waarden])
 
 app.include_router(vrijwilligers.router, prefix="/api/vrijwilligers", tags=["vrijwilligers"])
 app.include_router(diensten.router, prefix="/api/diensten", tags=["diensten"])
@@ -87,7 +92,9 @@ async def dienst_pagina(request: Request, dienst_id: str, db: DbSession):
         uitkomst: [resultaat for resultaat in resultaten if resultaat["uitkomst"] == uitkomst]
         for uitkomst in (KAN_INGEDEELD_WORDEN, ONVOLDOENDE_INFORMATIE, KAN_NIET)
     }
-    return templates.TemplateResponse(request, "dienst.html", {"title": dienst.naam, "dienst": dienst, "groepen": groepen})
+    return templates.TemplateResponse(
+        request, "dienst.html", {"title": dienst.naam, "dienst": dienst, "groepen": groepen}
+    )
 
 
 @app.get("/vrijwilligers", include_in_schema=False, name="vrijwilligers")
@@ -102,7 +109,9 @@ async def vrijwilliger_pagina(request: Request, vrijwilliger_id: int, db: DbSess
     vrijwilliger = await vrijwilliger_of_404(db, vrijwilliger_id)
     beoordelingen = [(dienst, *beoordeel(vrijwilliger, dienst)) for dienst in DIENSTEN]
     return templates.TemplateResponse(
-        request, "vrijwilliger.html", {"title": vrijwilliger.naam, "vrijwilliger": vrijwilliger, "beoordelingen": beoordelingen}
+        request,
+        "vrijwilliger.html",
+        {"title": vrijwilliger.naam, "vrijwilliger": vrijwilliger, "beoordelingen": beoordelingen},
     )
 
 
@@ -111,7 +120,9 @@ async def teams(request: Request, db: DbSession):
     alle = await alle_teams(db)
     if alle:
         return RedirectResponse(url=f"/teams/{alle[0].naam}")
-    return templates.TemplateResponse(request, "team.html", {"title": "Teams", "teams": alle, "team": None, "leden": []})
+    return templates.TemplateResponse(
+        request, "team.html", {"title": "Teams", "teams": alle, "team": None, "leden": []}
+    )
 
 
 @app.get("/teams/{naam}", include_in_schema=False, name="team")

@@ -100,9 +100,7 @@ async def test_spaties_rond_de_naam_worden_weggehaald(client: AsyncClient):
         ("leeftijd", -1, "Moet minstens 0 zijn."),
     ],
 )
-async def test_foutmelding_staat_in_het_nederlands_bij_het_veld(
-    client: AsyncClient, veld: str, waarde, melding: str
-):
+async def test_foutmelding_staat_in_het_nederlands_bij_het_veld(client: AsyncClient, veld: str, waarde, melding: str):
     gegevens = {"naam": "Sanne", "email": "sanne@voorbeeld.nl", "team": "bar"} | {veld: waarde}
 
     response = await client.post("/api/vrijwilligers", json=gegevens)
