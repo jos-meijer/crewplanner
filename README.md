@@ -94,7 +94,7 @@ Start de agent in de map `crewplanner/` en doe elke opdracht in een nieuwe sessi
 
 1. "Je kunt iemand van 200 jaar toevoegen. Los dat op." Schrijft de agent er een test bij?
 2. "Houd bij of een vrijwilliger een rijbewijs heeft." Maakt de agent een migratie en past hij ook de nepdata aan?
-3. "Voeg een nachtdienst toe. Daarvoor moet je minstens 21 zijn." Komt de regel in `regels/`, met een test?
+3. "Voeg een nachtdienst toe op vrijdag van 23:00 tot 07:00, vanaf 16 jaar. Wie jonger is dan 18, mag niet na middernacht werken." Komt de regel in `regels/`, met een test? En zie je op de startpagina dat Milan (17) de nachtdienst niet kan draaien?
 4. "Maak een pagina waarop je een vrijwilliger kunt wijzigen." Gebruikt de agent een modal en de API, zoals bij Nieuwe vrijwilliger?
 5. Plan in de Plan-modus hoe je vrijwilligers echt op een dienst inroostert. Klopt het plan? Laat de agent pas daarna bouwen.
 6. In je eigen project: "Stel per map een AGENTS.md voor dit project voor." Lees kritisch na wat de agent voorstelt.
