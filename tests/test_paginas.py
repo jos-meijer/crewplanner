@@ -75,3 +75,10 @@ async def test_zijbalk_toont_de_regels_op_volgorde(client: AsyncClient):
 
     posities = [response.text.index(regel) for regel in REGELS]
     assert posities == sorted(posities)
+
+
+@pytest.mark.anyio
+async def test_startpagina_zonder_vrijwilligers_zegt_dat_er_nog_niemand_is(client: AsyncClient):
+    response = await client.get("/")
+
+    assert "Nog geen vrijwilligers aangemeld" in response.text

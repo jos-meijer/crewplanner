@@ -84,13 +84,6 @@ button:focus-visible {
   border: 1px solid var(--color-border);
   border-radius: 0.5rem;
   box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05);
-  transition: box-shadow 0.15s ease, transform 0.15s ease,
-    border-color 0.15s ease;
-}
-
-.content-section:hover {
-  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
-  border-color: var(--color-border-light);
 }
 
 /* Articles */
@@ -101,7 +94,7 @@ button:focus-visible {
 
 a.article-title:hover,
 a.article-title:focus {
-  color: var(--color-link-hover);
+  color: var(--bs-link-color);
   text-decoration: none;
 }
 
@@ -227,10 +220,6 @@ a.article-title:focus {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
-[data-bs-theme="dark"] article.content-section:hover {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-}
-
 /* Crewplanner */
 .avatar {
   display: inline-flex;
@@ -280,6 +269,14 @@ a.article-title:focus {
 
 .indeling-balk {
   height: 0.5rem;
+}
+
+.stip {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .kaart-kop {

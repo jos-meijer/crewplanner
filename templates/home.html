@@ -42,6 +42,8 @@
                                             {{ aantal }} {{ KORT[uitkomst][0] if aantal == 1 else KORT[uitkomst][1] }}{% if not loop.last %} · {% endif %}
                                         {%- endfor -%}
                                     </small>
+                                {% else %}
+                                    <small class="d-block text-body-secondary mt-2">Nog geen vrijwilligers aangemeld.</small>
                                 {% endif %}
                             </div>
                         </div>
