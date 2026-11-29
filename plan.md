@@ -18,31 +18,31 @@ Het prototype kent twee tabellen en een vaste lijst met diensten.
 
 Alle routes staan onder `/api`.
 
-| Methode | Pad | Wat |
-|---|---|---|
-| GET | `/api/vrijwilligers` | Alle vrijwilligers, of met `?team=bar` alleen één team |
-| POST | `/api/vrijwilligers` | Vrijwilliger toevoegen |
-| GET | `/api/vrijwilligers/{id}` | Eén vrijwilliger |
-| DELETE | `/api/vrijwilligers/{id}` | Vrijwilliger verwijderen |
-| GET | `/api/vrijwilligers/{id}/diensten` | Per dienst of de vrijwilliger die kan draaien |
-| GET | `/api/teams` | Alle teams |
-| POST | `/api/teams` | Team toevoegen |
-| GET | `/api/teams/{naam}` | Eén team |
-| PUT | `/api/teams/{naam}` | Team hernoemen, waarbij de vrijwilligers meeverhuizen |
-| DELETE | `/api/teams/{naam}` | Team verwijderen, alleen als er niemand in zit |
-| GET | `/api/diensten` | Alle diensten |
-| GET | `/api/diensten/{id}/indeling` | Per vrijwilliger of die de dienst kan draaien |
+| Methode | Pad                                | Wat                                                    |
+| ------- | ---------------------------------- | ------------------------------------------------------ |
+| GET     | `/api/vrijwilligers`               | Alle vrijwilligers, of met `?team=bar` alleen één team |
+| POST    | `/api/vrijwilligers`               | Vrijwilliger toevoegen                                 |
+| GET     | `/api/vrijwilligers/{id}`          | Eén vrijwilliger                                       |
+| DELETE  | `/api/vrijwilligers/{id}`          | Vrijwilliger verwijderen                               |
+| GET     | `/api/vrijwilligers/{id}/diensten` | Per dienst of de vrijwilliger die kan draaien          |
+| GET     | `/api/teams`                       | Alle teams                                             |
+| POST    | `/api/teams`                       | Team toevoegen                                         |
+| GET     | `/api/teams/{naam}`                | Eén team                                               |
+| PUT     | `/api/teams/{naam}`                | Team hernoemen, waarbij de vrijwilligers meeverhuizen  |
+| DELETE  | `/api/teams/{naam}`                | Team verwijderen, alleen als er niemand in zit         |
+| GET     | `/api/diensten`                    | Alle diensten                                          |
+| GET     | `/api/diensten/{id}/indeling`      | Per vrijwilliger of die de dienst kan draaien          |
 
 ## Pagina's
 
 De pagina's halen hun data zelf uit de database.
 
-| Pad | Wat |
-|---|---|
-| `/` | Alle diensten per dag, met per dienst hoeveel vrijwilligers kunnen, niet kunnen of nog informatie missen |
-| `/diensten/{id}` | Wie de dienst kan draaien, wie niet, en waarom |
-| `/vrijwilligers` en `/vrijwilligers/{id}` | Alle vrijwilligers, en per vrijwilliger welke diensten |
-| `/teams/{naam}` | Een team, zoals een teamleider het ziet. Hier voeg je teams toe, wijzig je teams en verwijder je teams |
+| Pad                                       | Wat                                                                                                      |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `/`                                       | Alle diensten per dag, met per dienst hoeveel vrijwilligers kunnen, niet kunnen of nog informatie missen |
+| `/diensten/{id}`                          | Wie de dienst kan draaien, wie niet, en waarom                                                           |
+| `/vrijwilligers` en `/vrijwilligers/{id}` | Alle vrijwilligers, en per vrijwilliger welke diensten                                                   |
+| `/teams/{naam}`                           | Een team, zoals een teamleider het ziet. Hier voeg je teams toe, wijzig je teams en verwijder je teams   |
 
 ## De regels voor het indelen
 
